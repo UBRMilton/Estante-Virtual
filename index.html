@@ -308,8 +308,12 @@ blockquote[data-pag]::after{content:"p. " attr(data-pag);display:block;text-alig
 .pgm-grid:not(.sem-centro) .pgm-band.esq::after{content:"";position:absolute;top:50%;right:-177px;width:176px;border-top:2px solid var(--border2)}
 .pgm-grid:not(.sem-centro) .pgm-band.dir::before{content:"";position:absolute;top:50%;left:-177px;width:176px;border-top:2px solid var(--border2)}
 .pgm-espinha{position:absolute;width:0;border-left:2px solid var(--border2)}
-.pgm-centro{grid-column:2;position:relative;z-index:2;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center}
+.pgm-centro{grid-column:2;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pgm-trio{display:flex;flex-direction:column;gap:12px;align-items:center;background:var(--surface);border:1.5px solid var(--border2);border-radius:14px;padding:12px 10px 14px}
+.pgm-trio-tit{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--text3)}
+.pgm-trio .pgm-card.central{width:200px;padding:12px 10px}
 .pgm-gnome{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.pgm-liga{display:inline-block;margin-left:8px;font-size:10px;letter-spacing:.02em;text-transform:none;font-weight:500;color:var(--accent);background:var(--accent-bg);border-radius:20px;padding:1px 8px;vertical-align:1px}
 .pgm-gdesc{font-size:12px;color:var(--text2);margin-top:2px}
 .pgm-cards{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
 .pgm-card{width:148px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text);transition:border-color .15s,box-shadow .15s}
@@ -1965,7 +1969,7 @@ function pgLerTexto(txt){
   const grupos=[],ids=new Set();
   (Array.isArray(d.grupos)?d.grupos:[]).slice(0,20).forEach(g=>{
     const id=s(g&&(g.id||g.nome),40);if(!id||ids.has(id))return;ids.add(id);
-    grupos.push({id,nome:s(g.nome||g.id,60),descricao:s(g.descricao,140)});
+    grupos.push({id,nome:s(g.nome||g.id,60),descricao:s(g.descricao,140),ligadoA:s(g.ligadoA,60)});
   });
   const personagens=d.personagens.slice(0,150).map(p=>{
     if(!p||!s(p.nome,90))return null;
@@ -2057,7 +2061,7 @@ function pgRenderPane(bookId){
   if(centrais.length) blocos+=`<div class="pg-grupo"><div class="sec-hd">No centro da história</div>${centrais.map(linha).join("")}</div>`;
   d.grupos.forEach(g=>{
     const ps=lista.filter(p=>!p.central&&p.grupo===g.id);if(!ps.length)return;
-    blocos+=`<div class="pg-grupo"><div class="sec-hd">${escHtml(g.nome)}</div>${g.descricao?`<div class="pg-gdesc">${escHtml(g.descricao)}</div>`:""}${ps.map(linha).join("")}</div>`;
+    blocos+=`<div class="pg-grupo"><div class="sec-hd">${escHtml(g.nome)}${g.ligadoA?` <span class="pgm-liga">ligado a ${escHtml(g.ligadoA)}</span>`:""}</div>${g.descricao?`<div class="pg-gdesc">${escHtml(g.descricao)}</div>`:""}${ps.map(linha).join("")}</div>`;
   });
   el.innerHTML=`
     <div class="pg-actions">
@@ -2100,12 +2104,14 @@ function pgAbrirMapa(bookId){
     const lado=k%2===0?"esq":"dir";
     const pos=temCentro?`grid-column:${lado==="esq"?1:3};grid-row:${Math.floor(k/2)+1}`:"";
     return `<section class="pgm-band ${lado}" style="${pos}">
-      <div class="pgm-gnome">${escHtml(x.g.nome)}</div>
+      <div class="pgm-gnome">${escHtml(x.g.nome)}${x.g.ligadoA?`<span class="pgm-liga">ligado a ${escHtml(x.g.ligadoA)}</span>`:""}</div>
       ${x.g.descricao?`<div class="pgm-gdesc">${escHtml(x.g.descricao)}</div>`:""}
       <div class="pgm-cards">${x.itens.map(o=>pgCard(o.p,o.i)).join("")}</div>
     </section>`;
   }).join("");
-  const centro=centrais.length?`<div class="pgm-centro" style="grid-row:1 / span ${linhas}">${centrais.map(o=>pgCard(o.p,o.i)).join("")}</div>`:"";
+  /* vários personagens centrais: ficam juntos num quadro, e as linhas ligam os grupos ao quadro (não a um deles por acaso) */
+  const cardsCentro=centrais.map(o=>pgCard(o.p,o.i)).join("");
+  const centro=!centrais.length?"":`<div class="pgm-centro" style="grid-row:1 / span ${linhas}">${centrais.length>1?`<div class="pgm-trio"><div class="pgm-trio-tit">No centro da história</div>${cardsCentro}</div>`:cardsCentro}</div>`;
   const temCitado=d.personagens.some(p=>p.situacao==="citado"),temMorto=d.personagens.some(p=>p.situacao==="morto");
   const m=document.getElementById("pg-mapa");
   m.innerHTML=`
@@ -2140,7 +2146,7 @@ function pgAjustarLinhas(){
   const centro=grid.querySelector(".pgm-centro");const bandas=[...grid.querySelectorAll(".pgm-band")];
   if(!centro||!bandas.length||getComputedStyle(sp).display==="none")return;
   const ys=bandas.map(b=>b.offsetTop+b.offsetHeight/2);
-  const card=centro.querySelector(".pgm-card");
+  const card=centro.querySelector(".pgm-trio")||centro.querySelector(".pgm-card");
   if(card) ys.push(centro.offsetTop+card.offsetTop+card.offsetHeight/2);
   const top=Math.min(...ys),bot=Math.max(...ys);
   sp.style.left=(centro.offsetLeft+centro.offsetWidth/2-1)+"px";
