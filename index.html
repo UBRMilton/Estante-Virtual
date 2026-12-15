@@ -192,6 +192,16 @@ textarea.res:focus{border-color:var(--border2)}
 .fr label{display:block;font-size:10px;font-weight:500;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
 .fr input,.fr select{width:100%;font-family:'DM Sans',sans-serif;font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:var(--r-xs);background:var(--surface);color:var(--text);outline:none}
 .fr input:focus,.fr select:focus{border-color:var(--border2)}
+.capa-pick{display:flex;gap:12px;align-items:flex-start}
+.capa-prev{width:64px;height:92px;flex-shrink:0;border-radius:4px;background:var(--surface2);border:1px dashed var(--border2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.capa-prev span{font-size:10px;color:var(--text3);text-align:center;padding:4px}
+.capa-prev img{width:100%;height:100%;object-fit:cover;display:block}
+.capa-acoes{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.capa-btn{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;font-size:12px!important;font-weight:500;letter-spacing:0!important;text-transform:none!important;color:var(--text)!important;padding:8px 12px;border:1px solid var(--border2);border-radius:var(--r-xs);background:var(--surface2);cursor:pointer;margin:0!important}
+.capa-btn input{display:none}
+.capa-rem{display:none;align-self:flex-start;font-family:inherit;font-size:11px;padding:0;border:none;background:none;color:#c0392b;cursor:pointer;text-decoration:underline}
+.fr .capa-link{font-size:12px;padding:6px 9px}
+.capa-msg{font-size:11px;color:var(--text3);line-height:1.4}
 .modal-btns{display:flex;gap:8px;margin-top:16px}
 .modal-btns .btn{flex:1}
 .btn{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:8px 18px;border-radius:var(--r-xs);cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:all .15s}
@@ -544,7 +554,6 @@ blockquote[data-pag]::after{content:"p. " attr(data-pag);display:block;text-alig
     <div class="fr"><label>Título</label><input id="e-title" /></div>
     <div class="fr"><label>Autor</label><input id="e-author" /></div>
     <div class="fr"><label>Ano de leitura</label><input id="e-year" type="number" /></div>
-    <div class="fr"><label>Total de capítulos</label><input id="e-caps" type="number" /></div>
     <div class="fr"><label>Páginas</label><input id="e-pages" type="number" /></div>
     <div class="fr"><label>Gênero</label>
       <select id="e-genre">
@@ -562,7 +571,17 @@ blockquote[data-pag]::after{content:"p. " attr(data-pag);display:block;text-alig
         <option value="concluído">Concluído</option>
       </select>
     </div>
-    <div class="fr"><label>URL da capa (opcional)</label><input id="e-cover" placeholder="https://…" /></div>
+    <div class="fr"><label>Capa (opcional)</label>
+      <div class="capa-pick">
+        <div class="capa-prev" id="e-capa-prev"><span>sem capa</span></div>
+        <div class="capa-acoes">
+          <label class="capa-btn">📷 Escolher foto<input type="file" accept="image/*" onchange="capaEscolhida('e',this)"></label>
+          <button type="button" class="capa-rem" id="e-capa-rem" onclick="capaRemover('e')">Remover capa</button>
+          <input id="e-cover" class="capa-link" placeholder="ou cole o link de uma imagem" oninput="capaLinkMudou('e')">
+          <div class="capa-msg" id="e-capa-msg"></div>
+        </div>
+      </div>
+    </div>
     <div class="modal-btns">
       <button class="btn" onclick="closeEditModal()">Cancelar</button>
       <button class="btn btn-primary" onclick="saveEditBook()">Salvar</button>
@@ -599,7 +618,6 @@ blockquote[data-pag]::after{content:"p. " attr(data-pag);display:block;text-alig
     <div class="fr"><label>Título</label><input id="m-title" placeholder="Ex: Duna"/></div>
     <div class="fr"><label>Autor</label><input id="m-author" placeholder="Ex: Frank Herbert"/></div>
     <div class="fr"><label>Ano de leitura</label><input id="m-year" type="number" placeholder="2025"/></div>
-    <div class="fr"><label>Total de capítulos</label><input id="m-caps" type="number" value="20"/></div>
     <div class="fr"><label>Número de páginas</label><input id="m-pages" type="number" placeholder="Ex: 350"/></div>
     <div class="fr"><label>Gênero</label>
       <select id="m-genre">
@@ -616,7 +634,17 @@ blockquote[data-pag]::after{content:"p. " attr(data-pag);display:block;text-alig
         <option value="concluído">Concluído</option>
       </select>
     </div>
-    <div class="fr"><label>URL da capa (opcional)</label><input id="m-cover" placeholder="https://…"/></div>
+    <div class="fr"><label>Capa (opcional)</label>
+      <div class="capa-pick">
+        <div class="capa-prev" id="m-capa-prev"><span>sem capa</span></div>
+        <div class="capa-acoes">
+          <label class="capa-btn">📷 Escolher foto<input type="file" accept="image/*" onchange="capaEscolhida('m',this)"></label>
+          <button type="button" class="capa-rem" id="m-capa-rem" onclick="capaRemover('m')">Remover capa</button>
+          <input id="m-cover" class="capa-link" placeholder="ou cole o link de uma imagem" oninput="capaLinkMudou('m')">
+          <div class="capa-msg" id="m-capa-msg"></div>
+        </div>
+      </div>
+    </div>
     <div class="modal-btns">
       <button class="btn" onclick="closeAddModal()">Cancelar</button>
       <button class="btn btn-primary" onclick="addBook()">Adicionar</button>
@@ -738,16 +766,98 @@ function setBtns(state){
 }
 
 /* ── HELPERS ── */
-function cov(b){return b.cover||COVERS[b.id]||""}
+window._capas=window._capas||{};
+function cov(b){return (window._capas&&window._capas[b.id])||b.cover||COVERS[b.id]||""}
+/* capa por foto: a imagem é reduzida no aparelho (≈ 400×600, JPEG) e guardada na nuvem
+   num registro próprio por livro, fora da estante, para não pesar no limite de 1 MB */
+var _capaEstado={m:{nova:null,remover:false},e:{nova:null,remover:false}};
+function capaPreview(p,src){
+  const box=document.getElementById(p+"-capa-prev"),rem=document.getElementById(p+"-capa-rem");
+  if(src){box.innerHTML="";const im=document.createElement("img");im.alt="";im.onerror=()=>{box.innerHTML="<span>link sem imagem</span>"};im.src=src;box.appendChild(im);}
+  else box.innerHTML="<span>sem capa</span>";
+  if(rem) rem.style.display=src?"inline-block":"none";
+}
+function capaMsg(p,t){const el=document.getElementById(p+"-capa-msg");if(el)el.textContent=t||"";}
+function capaReset(p,srcAtual,link){
+  _capaEstado[p]={nova:null,remover:false};
+  const inp=document.getElementById(p+"-cover");if(inp)inp.value=link||"";
+  capaPreview(p,srcAtual||"");capaMsg(p,"");
+}
+async function reduzirImagem(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((ok,err)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>err(new Error("formato"));i.src=url;});
+    const esc=Math.min(1,600/img.naturalHeight,400/img.naturalWidth);
+    const w=Math.max(1,Math.round(img.naturalWidth*esc)),hh=Math.max(1,Math.round(img.naturalHeight*esc));
+    const c=document.createElement("canvas");c.width=w;c.height=hh;
+    const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,w,hh);ctx.drawImage(img,0,0,w,hh);
+    let q=.82,d=c.toDataURL("image/jpeg",q);
+    while(d.length>300000&&q>.45){q-=.1;d=c.toDataURL("image/jpeg",q);}
+    return d;
+  } finally { URL.revokeObjectURL(url); }
+}
+async function capaEscolhida(p,input){
+  const f=input.files&&input.files[0];input.value="";
+  if(!f) return;
+  if(f.type&&!f.type.startsWith("image/")){capaMsg(p,"Esse arquivo não é uma imagem.");return;}
+  capaMsg(p,"Preparando a foto…");
+  try{
+    const d=await reduzirImagem(f);
+    _capaEstado[p]={nova:d,remover:false};
+    const inp=document.getElementById(p+"-cover");if(inp)inp.value="";
+    capaPreview(p,d);capaMsg(p,"Foto pronta ("+Math.round(d.length*0.75/1024)+" KB).");
+  }catch(e){
+    capaMsg(p,"Não consegui abrir essa imagem. Tente uma foto em JPG ou PNG.");
+  }
+}
+function capaRemover(p){
+  _capaEstado[p]={nova:null,remover:true};
+  const inp=document.getElementById(p+"-cover");if(inp)inp.value="";
+  capaPreview(p,"");capaMsg(p,"");
+}
+function capaLinkMudou(p){
+  const v=document.getElementById(p+"-cover").value.trim();
+  _capaEstado[p]={nova:null,remover:true};
+  capaPreview(p,v);capaMsg(p,"");
+}
+function capaGuardarFoto(id,d){
+  window._capas[id]=d;
+  if(window.salvarCapaNuvem) window.salvarCapaNuvem(id,d).catch(e=>{
+    console.error("capa",e);
+    if(window.mostrarAviso) mostrarAviso("⚠ A foto da capa aparece neste aparelho, mas não foi salva na nuvem. Tente escolher a foto de novo.","erro",true);
+  });
+}
+function capaApagarFoto(id){
+  if(!window._capas[id]) return;
+  delete window._capas[id];
+  if(window.apagarCapaNuvem) window.apagarCapaNuvem(id).catch(e=>console.error("capa",e));
+}
 function fmtDur(m){const h=Math.floor(m/60),mm=m%60;return h>0?(mm>0?h+"h "+mm+"m":h+"h"):mm+"m"}
 function bookMins(b){return b.sessions.reduce((a,s)=>a+s.dur,0)}
-/* previsão de término: tempo médio por capítulo neste livro × capítulos restantes,
-   dividido pelo quanto você tem lido por dia nas últimas 2 semanas (contando dias sem leitura) */
+/* ritmo médio: minutos por página nos livros concluídos que têm páginas e tempo registrados */
+function ritmoMinPorPagina(){
+  let m=0,p=0;
+  books.forEach(x=>{if(x.status==="concluído"&&+x.pages>0){const t=bookMins(x);if(t>0){m+=t;p+=+x.pages;}}});
+  return p>=100?m/p:null;
+}
+/* progresso estimado: páginas do livro × seu ritmo médio = tempo total previsto; compara com o tempo já lido */
+function progressoEstimado(b){
+  const r=ritmoMinPorPagina();
+  if(!r||!(+b.pages>0)) return null;
+  const total=+b.pages*r,lido=bookMins(b);
+  return {ritmo:r,total,lido,restante:Math.max(0,total-lido),pct:Math.min(99,Math.round(lido/total*100))};
+}
+/* previsão de término: tempo que falta (estimado) dividido pelo quanto você tem lido por dia
+   nas últimas 2 semanas (contando dias sem leitura) */
 function previsaoTermino(b){
-  const lidos=+b.currentChap||0,total=+b.totalChaps||0,min=bookMins(b);
-  if(!total||lidos>=total) return "";
-  if(lidos<1||min<30) return `<div class="prog-txt" style="color:var(--text3)">Previsão de término aparece depois de algumas sessões.</div>`;
-  const restante=(total-lidos)*(min/lidos);
+  const min=bookMins(b);
+  const est=progressoEstimado(b);
+  if(!est){
+    const msg=!(+b.pages>0)?"Informe o número de páginas (em ✏️ Editar) para ver a previsão de término.":"A previsão aparece depois que você concluir um livro com páginas e tempo registrados.";
+    return `<div class="prog-txt" style="color:var(--text3)">${msg}</div>`;
+  }
+  if(est.restante<=0) return `<div class="prog-txt" style="color:var(--accent)">Reta final: pelo seu ritmo médio, já deveria estar terminando.</div>`;
+  const restante=est.restante;
   const hoje=new Date();hoje.setHours(0,0,0,0);
   const corte=new Date(hoje);corte.setDate(corte.getDate()-13);
   let rec=0;
@@ -849,14 +959,14 @@ function renderAndamento(){
     document.getElementById("timer-today-lbl").textContent="";
   } else {
     area.innerHTML=lendo.map(b=>{
-      const c=cov(b);const pct=b.totalChaps>0?Math.round(b.currentChap/b.totalChaps*100):0;
+      const c=cov(b);const est=progressoEstimado(b);
       return `<div class="pick-item ${selBookId===b.id?"sel":""}" onclick="selectBook(${b.id})">
         ${c?`<img class="pick-cover" src="${c}">`:`<div class="pick-cover-ph"></div>`}
         <div style="flex:1;min-width:0">
           <div class="pick-title">${b.title}</div>
           <div class="pick-auth">${b.author}</div>
-          <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
-          <div class="prog-txt">${b.currentChap}/${b.totalChaps} cap. · ${fmtDur(bookMins(b))} lidas</div>
+          ${est?`<div class="prog-bar" title="Estimativa: ${b.pages} páginas × seu ritmo médio (${est.ritmo.toFixed(1).replace(".",",")} min por página nos livros concluídos)"><div class="prog-fill" style="width:${est.pct}%"></div></div>`:""}
+          <div class="prog-txt">${est?`≈ ${est.pct}% (estimado) · `:""}${fmtDur(bookMins(b))} lidas</div>
           ${previsaoTermino(b)}
           <div style="display:flex;gap:6px;margin-top:6px">
             <button class="finish-btn" onclick="finishBook(event,${b.id})" style="flex:1">✓ Finalizar leitura</button>
@@ -1197,11 +1307,10 @@ function openEditModal(){
   document.getElementById("e-title").value=b.title||"";
   document.getElementById("e-author").value=b.author||"";
   document.getElementById("e-year").value=b.year||"";
-  document.getElementById("e-caps").value=b.totalChaps||"";
   document.getElementById("e-pages").value=b.pages||"";
   document.getElementById("e-genre").value=b.genre||"";
   document.getElementById("e-status").value=b.status||"lendo";
-  document.getElementById("e-cover").value=b.cover||"";
+  capaReset("e",cov(b),b.cover||"");
   document.getElementById("modal-edit").classList.add("open");
 }
 function closeEditModal(){document.getElementById("modal-edit").classList.remove("open");}
@@ -1210,11 +1319,15 @@ function saveEditBook(){
   b.title=document.getElementById("e-title").value.trim()||b.title;
   b.author=document.getElementById("e-author").value.trim()||b.author;
   b.year=parseInt(document.getElementById("e-year").value)||b.year;
-  b.totalChaps=parseInt(document.getElementById("e-caps").value)||b.totalChaps;
   b.pages=parseInt(document.getElementById("e-pages").value)||null;
   b.genre=document.getElementById("e-genre").value||b.genre;
   b.status=document.getElementById("e-status").value;
-  b.cover=document.getElementById("e-cover").value.trim();
+  const ce=_capaEstado.e;
+  if(ce.nova){ capaGuardarFoto(b.id,ce.nova); b.cover=""; }
+  else{
+    if(ce.remover) capaApagarFoto(b.id);
+    b.cover=document.getElementById("e-cover").value.trim();
+  }
   if(!b.notas) b.notas="";
   closeEditModal();
   saveData();updateTopStats();populateFilters();renderShelf();renderAndamento();
@@ -1256,7 +1369,6 @@ function openPanel(id,tab){
     <button onclick="openEditModal()" style="font-size:10px;padding:3px 8px;border-radius:var(--r-xs);border:1px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer;font-family:inherit;white-space:nowrap">✏️ Editar</button>
   </div>`;
 
-  const pct=b.totalChaps>0?Math.round(b.currentChap/b.totalChaps*100):0;
   const sessOrdered=b.sessions.slice().sort((a,z)=>{
     const pa=a.date.split("/").reverse().join("");const pz=z.date.split("/").reverse().join("");return pz.localeCompare(pa);
   });
@@ -1405,20 +1517,22 @@ function addChapter(bookId){
 }
 
 /* ── MODAL ADD ── */
-function openAddModal(){document.getElementById("modal-add").classList.add("open")}
+function openAddModal(){capaReset("m","","");document.getElementById("modal-add").classList.add("open")}
 function closeAddModal(){document.getElementById("modal-add").classList.remove("open")}
 function addBook(){
   const title=document.getElementById("m-title").value.trim();if(!title){alert("Digite o título.");return}
-  books.push({id:nextId++,title,
+  const novoId=nextId++;
+  const foto=_capaEstado.m.nova;
+  books.push({id:novoId,title,
     author:document.getElementById("m-author").value.trim()||"Autor",
     year:parseInt(document.getElementById("m-year").value)||null,
-    totalChaps:parseInt(document.getElementById("m-caps").value)||10,
     pages:parseInt(document.getElementById("m-pages").value)||null,
-    currentChap:0,genre:document.getElementById("m-genre").value||"",
+    genre:document.getElementById("m-genre").value||"",
     status:document.getElementById("m-status").value,
-    nota:null,cover:document.getElementById("m-cover").value.trim(),
+    nota:null,cover:foto?"":document.getElementById("m-cover").value.trim(),
     sessions:[],resenha:"",notas:"",chapters:[]
   });
+  if(foto) capaGuardarFoto(novoId,foto);
   closeAddModal();
   updateTopStats();populateFilters();renderShelf();renderAndamento();renderHistory();saveData();
 }
@@ -2507,7 +2621,7 @@ updateTopStats();populateFilters();renderShelf();
 import { initializeApp }   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, onAuthStateChanged, signOut as fbSignOut }
                             from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc }
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc, deleteDoc, collection, getDocs }
                             from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -2531,6 +2645,23 @@ let _saveTimer  = null;
 /* só salva depois de ler a estante com sucesso — evita gravar uma estante vazia por cima da nuvem */
 let _cargaOk = false;
 window._authResolvido = false;
+
+// ── Capas por foto: um registro por livro em usuarios/{uid}/capas/{id} ──
+window.salvarCapaNuvem = async (id, dataUrl) => {
+  if(!currentUser) throw new Error("sem login");
+  await setDoc(doc(db,"usuarios",currentUser.uid,"capas",String(id)), {img:dataUrl, atualizado:Date.now()});
+};
+window.apagarCapaNuvem = async id => {
+  if(!currentUser) return;
+  await deleteDoc(doc(db,"usuarios",currentUser.uid,"capas",String(id)));
+};
+async function carregarCapas(){
+  try{
+    const snap = await getDocs(collection(db,"usuarios",currentUser.uid,"capas"));
+    snap.forEach(d => { const v=d.data(); if(v && v.img) window._capas[d.id]=v.img; });
+    if(snap.size){ renderShelf(); if(window.renderAndamento) renderAndamento(); }
+  }catch(e){ console.warn("Não foi possível carregar as capas:", e); }
+}
 
 // ── Override saveData ──
 window.saveData = function(){
@@ -2590,6 +2721,7 @@ function aposCarregar(){
   updateTopStats(); populateFilters(); renderShelf();
   if(window.renderAndamento) renderAndamento();
   if(window.timerRestaurar) timerRestaurar();
+  carregarCapas();
 }
 
 // ── Login: janela do Google; se o celular bloquear a janela (app instalado), usa redirecionamento ──
@@ -2615,6 +2747,7 @@ document.getElementById("btn-signout").addEventListener("click", ()=>{
 // ── Auth state ──
 onAuthStateChanged(auth, async user => {
   currentUser = user;
+  window._capas = {};
   window._authResolvido = true;
   _cargaOk = false;
   const overlay  = document.getElementById("loading-overlay");
