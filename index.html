@@ -84,6 +84,14 @@ select.fsel{font-family:'DM Sans',sans-serif;font-size:12px;padding:6px 10px;bor
 .pick-cover{width:30px;height:43px;object-fit:cover;border-radius:3px;flex-shrink:0}
 .pick-cover-ph{width:30px;height:43px;border-radius:3px;background:var(--surface2);flex-shrink:0}
 .pick-title{font-size:13px;font-weight:500;line-height:1.3}
+.pick-v{flex-direction:column;align-items:stretch;gap:0;padding:16px 16px 14px;margin-bottom:12px}
+.pv-capa{width:150px;max-width:60%;margin:0 auto 14px;border-radius:var(--r-sm);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s cubic-bezier(.34,1.4,.64,1),box-shadow .2s}
+.pv-capa:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.pv-capa img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+.pv-ph{width:100%;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;box-sizing:border-box;background:var(--surface);border:1px solid var(--border);font-family:'Lora',serif;font-size:13px;color:var(--text2)}
+.pv-info{min-width:0}
+.pick-v .pick-title{font-size:15px}
+.pick-v .pick-auth{font-size:12px;margin-top:1px}
 .pick-auth{font-size:11px;color:var(--text3)}
 .prog-bar{height:4px;background:var(--surface2);border-radius:2px;margin-top:6px}
 .prog-fill{height:100%;border-radius:2px;background:var(--accent);transition:width .4s}
@@ -1158,9 +1166,9 @@ function renderAndamento(){
   } else {
     area.innerHTML=lendo.map(b=>{
       const c=cov(b);
-      return `<div class="pick-item ${selBookId===b.id?"sel":""}" onclick="selectBook(${b.id})">
-        ${c?`<img class="pick-cover" src="${c}">`:`<div class="pick-cover-ph"></div>`}
-        <div style="flex:1;min-width:0">
+      return `<div class="pick-item pick-v ${selBookId===b.id?"sel":""}" onclick="selectBook(${b.id})">
+        <div class="pv-capa" onclick="event.stopPropagation();openPanel(${b.id},'info')" title="Ver detalhes">${c?`<img src="${c}" alt="${b.title}">`:`<div class="pv-ph">${b.title}</div>`}</div>
+        <div class="pv-info">
           <div class="pick-title">${b.title}</div>
           <div class="pick-auth">${b.author}</div>
           ${linhaChegada(b)}
