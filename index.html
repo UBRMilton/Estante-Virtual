@@ -113,7 +113,12 @@ select.fsel{font-family:'DM Sans',sans-serif;font-size:12px;padding:6px 10px;bor
 .prx-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .prx-titulo{font-family:'Lora',serif;font-size:20px;color:var(--text)}
 .prx-resumo{font-size:12px;color:var(--text3);margin:3px 0 20px}
-.prx-cv{cursor:pointer}
+.prx-cv{cursor:grab}
+.prx-card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.prx-ghost{position:fixed;z-index:600;pointer-events:none;transform:rotate(-2deg) scale(1.04);opacity:.95;transition:none}
+.prx-ghost .book-thumb-wrap{box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.prx-arrastando{opacity:.25}
+body.prx-dragging,body.prx-dragging *{cursor:grabbing!important}
 .prx-bd{position:absolute;top:7px;left:7px;min-width:26px;height:26px;padding:0 4px;box-sizing:border-box;border-radius:13px;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.15);pointer-events:none}
 .prx-ph{width:100%;aspect-ratio:2/3;background:var(--surface2);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;box-sizing:border-box;font-family:'Lora',serif;font-size:13px;color:var(--text2)}
 .prx-m{font-size:10.5px;color:var(--text3);margin-top:2px}
@@ -1229,9 +1234,9 @@ function renderProximas(){
     const min=r&&pg?pg*r:0;tm+=min;
     const c=cov(b);
     const meta=pg?`${pg} págs`+(min?` · ~${fmtDur(Math.max(1,Math.round(min/5)*5))}`:""):"";
-    return `<div class="book-card">
-      <div class="book-thumb-wrap prx-cv" onclick="openPanel(${b.id},'info')" title="Ver detalhes">
-        ${c?`<img class="book-thumb" src="${c}" alt="${b.title}">`:`<div class="prx-ph">${b.title}</div>`}
+    return `<div class="book-card prx-card" data-id="${b.id}">
+      <div class="book-thumb-wrap prx-cv" onclick="if(Date.now()-_dragFimEm>400)openPanel(${b.id},'info')" title="Clique para ver detalhes · arraste para mudar a ordem">
+        ${c?`<img class="book-thumb" src="${c}" alt="${b.title}" draggable="false">`:`<div class="prx-ph">${b.title}</div>`}
         <div class="prx-bd">${i+1}º</div>
       </div>
       <div class="book-info" style="text-align:center">
@@ -1240,16 +1245,58 @@ function renderProximas(){
         ${meta?`<div class="prx-m">${meta}</div>`:""}
       </div>
       <div class="prx-acts">
-        <div class="prx-ar"><button aria-label="Ler antes" title="Ler antes" ${i===0?"disabled":""} onclick="filaMover(${b.id},-1)">◀</button><button aria-label="Ler depois" title="Ler depois" ${i===L.length-1?"disabled":""} onclick="filaMover(${b.id},1)">▶</button></div>
-        <button class="prx-go" onclick="startReading(${b.id})">▶ Começar</button>
+        <button class="prx-go" onclick="startReading(${b.id})">▶ Começar a ler</button>
       </div>
     </div>`;
   }).join("");
   document.getElementById("prx-resumo").textContent=L.length
-    ?`${L.length} ${L.length===1?"livro":"livros"} na fila`+(tp?` · ${tp.toLocaleString("pt-BR")} páginas`:"")+(tm?` · ~${Math.round(tm/60)}h de leitura no seu ritmo`:"")
+    ?`${L.length} ${L.length===1?"livro":"livros"} na fila`+(tp?` · ${tp.toLocaleString("pt-BR")} páginas`:"")+(tm?` · ~${Math.round(tm/60)}h de leitura no seu ritmo`:"")+(L.length>1?(("ontouchstart" in window)?" · segure e arraste uma capa para mudar a ordem":" · arraste as capas para mudar a ordem"):"")
     :"";
   document.getElementById("prx-lista").innerHTML=L.length?linhas
     :`<div class="prx-vazio">Nenhum livro na fila. Cadastre livros que você tem e ainda não leu com o status “Quero ler”.</div>`;
+  filaDragInit();
+}
+/* arrastar e soltar para ordenar a fila (mouse no computador; segurar e arrastar no celular) */
+var _drag=null,_dragFimEm=0;
+function filaDragInit(){
+  const g=document.getElementById("prx-lista");if(!g||g._dragOk)return;g._dragOk=true;
+  const ok=e=>{const c=e.target.closest(".prx-card");return c&&!e.target.closest("button")?c:null};
+  g.addEventListener("contextmenu",e=>{if(e.target.closest(".prx-card"))e.preventDefault()});
+  g.addEventListener("mousedown",e=>{if(e.button!==0)return;const c=ok(e);if(!c)return;e.preventDefault();_drag={card:c,x0:e.clientX,y0:e.clientY,ativo:false,touch:false}});
+  window.addEventListener("mousemove",e=>{if(!_drag||_drag.touch)return;if(!_drag.ativo){if(Math.hypot(e.clientX-_drag.x0,e.clientY-_drag.y0)<6)return;dragIniciar(e.clientX,e.clientY)}dragMover(e.clientX,e.clientY)});
+  window.addEventListener("mouseup",()=>{if(_drag&&!_drag.touch){if(_drag.ativo)dragFim();else _drag=null}});
+  g.addEventListener("touchstart",e=>{const c=ok(e);if(!c||e.touches.length>1)return;const t=e.touches[0];
+    _drag={card:c,x0:t.clientX,y0:t.clientY,x:t.clientX,y:t.clientY,ativo:false,touch:true};
+    _drag.tm=setTimeout(()=>{if(_drag&&!_drag.ativo){dragIniciar(_drag.x,_drag.y);if(navigator.vibrate)navigator.vibrate(12)}},280)},{passive:true});
+  g.addEventListener("touchmove",e=>{if(!_drag||!_drag.touch)return;const t=e.touches[0];_drag.x=t.clientX;_drag.y=t.clientY;
+    if(!_drag.ativo){if(Math.hypot(t.clientX-_drag.x0,t.clientY-_drag.y0)>8){clearTimeout(_drag.tm);_drag=null}return}
+    e.preventDefault();dragMover(t.clientX,t.clientY)},{passive:false});
+  const fimToque=e=>{if(!_drag||!_drag.touch)return;clearTimeout(_drag.tm);if(_drag.ativo){if(e.cancelable)e.preventDefault();dragFim()}else _drag=null};
+  g.addEventListener("touchend",fimToque);g.addEventListener("touchcancel",fimToque);
+}
+function dragIniciar(x,y){
+  const d=_drag,c=d.card,r=c.getBoundingClientRect();
+  d.ativo=true;d.dx=x-r.left;d.dy=y-r.top;
+  const gh=c.cloneNode(true);gh.classList.add("prx-ghost");gh.style.width=r.width+"px";gh.style.left=r.left+"px";gh.style.top=r.top+"px";
+  document.body.appendChild(gh);d.gh=gh;c.classList.add("prx-arrastando");document.body.classList.add("prx-dragging");
+}
+function dragMover(x,y){
+  const d=_drag;d.gh.style.left=(x-d.dx)+"px";d.gh.style.top=(y-d.dy)+"px";
+  if(y<70)window.scrollBy(0,-14);else if(y>window.innerHeight-70)window.scrollBy(0,14);
+  const el=document.elementFromPoint(x,y),alvo=el&&el.closest("#prx-lista .prx-card");
+  if(!alvo||alvo===d.card)return;
+  const r=alvo.getBoundingClientRect(),g=alvo.parentNode;
+  g.insertBefore(d.card,x>r.left+r.width/2?alvo.nextSibling:alvo);
+  document.querySelectorAll("#prx-lista .prx-card .prx-bd").forEach((b,k)=>b.textContent=(k+1)+"º");
+  const gb=d.gh.querySelector(".prx-bd"),nb=d.card.querySelector(".prx-bd");if(gb&&nb)gb.textContent=nb.textContent;
+}
+function dragFim(){
+  const d=_drag;_drag=null;if(!d||!d.ativo)return;
+  d.gh.remove();d.card.classList.remove("prx-arrastando");document.body.classList.remove("prx-dragging");_dragFimEm=Date.now();
+  let mudou=false;
+  document.querySelectorAll("#prx-lista .prx-card").forEach((c,k)=>{const b=books.find(x=>x.id===+c.dataset.id);if(b&&b.fila!==k){b.fila=k;mudou=true}});
+  if(mudou)saveData();
+  renderProximas();
 }
 
 /* ── RETROSPECTIVA DO ANO ── */
