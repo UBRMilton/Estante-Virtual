@@ -102,23 +102,19 @@ select.fsel{font-family:'DM Sans',sans-serif;font-size:12px;padding:6px 10px;bor
 .chg-ends{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;font-size:11px;color:var(--text3);line-height:1.35}
 .chg-ends b{display:block;font-family:'Lora',serif;font-size:17px;font-weight:500;color:var(--accent)}
 .chg-sub{font-size:11px;color:var(--text3);margin-top:4px}
-.prx-card{max-width:760px}
 .prx-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.prx-resumo{font-size:12px;color:var(--text3);margin:4px 0 8px}
-.prx-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--border)}
-.prx-row:first-child{border-top:none}
-.prx-n{width:18px;flex-shrink:0;font-size:12px;color:var(--text3);text-align:center}
-.prx-cv{width:76px;height:114px;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);object-fit:cover;flex-shrink:0;background:var(--surface2);cursor:pointer}
-.prx-info{flex:1;min-width:0;cursor:pointer}
-.prx-t{font-size:16.5px;font-weight:500;color:var(--text)}
-.prx-a{font-size:13px;color:var(--text2)}
-.prx-m{font-size:12px;color:var(--text3);margin-top:4px}
-.prx-ar{display:flex;flex-direction:column;gap:3px}
-.prx-ar button{width:26px;height:21px;padding:0;font-size:10px;border:1px solid var(--border);background:var(--surface);color:var(--text2);border-radius:4px;cursor:pointer}
+.prx-titulo{font-family:'Lora',serif;font-size:20px;color:var(--text)}
+.prx-resumo{font-size:12px;color:var(--text3);margin:3px 0 20px}
+.prx-cv{cursor:pointer}
+.prx-bd{position:absolute;top:7px;left:7px;min-width:26px;height:26px;padding:0 4px;box-sizing:border-box;border-radius:13px;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.15);pointer-events:none}
+.prx-ph{width:100%;aspect-ratio:2/3;background:var(--surface2);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;box-sizing:border-box;font-family:'Lora',serif;font-size:13px;color:var(--text2)}
+.prx-m{font-size:10.5px;color:var(--text3);margin-top:2px}
+.prx-acts{display:flex;align-items:center;gap:5px;margin-top:8px}
+.prx-ar{display:flex;gap:4px}
+.prx-ar button{width:26px;height:26px;padding:0;font-size:9px;border:1px solid var(--border);background:var(--surface);color:var(--text2);border-radius:5px;cursor:pointer}
 .prx-ar button:disabled{opacity:.35;cursor:default}
-.prx-acts{display:flex;align-items:center;gap:12px}
-.prx-go{font-family:inherit;font-size:12px;font-weight:500;padding:6px 11px;border-radius:6px;border:1px solid var(--accent);background:var(--accent-bg);color:var(--accent);cursor:pointer;white-space:nowrap}
-.prx-vazio{font-size:13px;color:var(--text3);font-style:italic;padding:8px 0}
+.prx-go{flex:1;font-family:inherit;font-size:11.5px;font-weight:500;padding:5px 4px;border-radius:6px;border:1px solid var(--accent);background:var(--accent-bg);color:var(--accent);cursor:pointer;white-space:nowrap}
+.prx-vazio{grid-column:1/-1;font-size:13px;color:var(--text3);font-style:italic;padding:8px 0}
 .retro-ov{display:none;position:fixed;inset:0;z-index:400;background:var(--bg);overflow-y:auto}
 .retro-ov.open{display:block}
 .retro-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
@@ -140,7 +136,7 @@ select.fsel{font-family:'DM Sans',sans-serif;font-size:12px;padding:6px 10px;bor
 .rt-nada{font-size:13px;color:var(--text3);font-style:italic}
 .rt-nota{font-size:11px;color:var(--text3);margin-top:16px}
 .retro-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:600px){.retro-pg{margin:0;border-radius:0;border-left:none;border-right:none;padding:20px 16px}.rt-k{grid-template-columns:1fr 1fr}.rt-dz{grid-template-columns:1fr}.rt-h{font-size:24px}.prx-row{flex-wrap:wrap;row-gap:8px}.prx-cv{width:60px;height:90px}.prx-t{font-size:15px}.prx-acts{flex-basis:100%;padding-left:106px;gap:10px}.prx-ar{flex-direction:row}.prx-ar button{width:30px;height:26px}.prx-go{margin-left:auto}}
+@media(max-width:600px){.retro-pg{margin:0;border-radius:0;border-left:none;border-right:none;padding:20px 16px}.rt-k{grid-template-columns:1fr 1fr}.rt-dz{grid-template-columns:1fr}.rt-h{font-size:24px}.prx-titulo{font-size:18px}}
 .onde-ult{font-size:10.5px;color:var(--text3);margin-left:7px;white-space:nowrap}
 .onde-btn{display:inline-flex;align-items:center;gap:4px;margin-top:7px;font-family:inherit;font-size:11.5px;font-weight:500;padding:4px 9px;border-radius:6px;border:1px solid var(--accent);background:var(--accent-bg);color:var(--accent);cursor:pointer}
 .finish-btn{font-size:11px;margin-top:7px;padding:4px 10px;border-radius:20px;border:1px solid var(--accent);background:var(--accent-bg);color:var(--accent);cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:all .15s}
@@ -600,12 +596,10 @@ blockquote[data-pag]::after{content:"p. " attr(data-pag);display:block;text-alig
 
 <!-- PRÓXIMAS LEITURAS -->
 <div class="page" id="page-proximas">
-  <div class="card prx-card">
-    <div class="prx-head"><div class="card-title" style="margin-bottom:0">Próximas leituras</div>
-      <button class="btn btn-sm" onclick="openAddModal('quero ler')">+ Adicionar livro</button></div>
-    <div class="prx-resumo" id="prx-resumo"></div>
-    <div id="prx-lista"></div>
-  </div>
+  <div class="prx-head"><div class="prx-titulo">Próximas leituras</div>
+    <button class="btn btn-sm" onclick="openAddModal('quero ler')">+ Adicionar livro</button></div>
+  <div class="prx-resumo" id="prx-resumo"></div>
+  <div class="books-grid" id="prx-lista"></div>
 </div>
 
 <!-- RETROSPECTIVA -->
@@ -1226,13 +1220,21 @@ function renderProximas(){
     const f=faixaLeitura(b),pg=f?f.n+1:0;tp+=pg;
     const min=r&&pg?pg*r:0;tm+=min;
     const c=cov(b);
-    const meta=[pg?`${pg} págs`:"páginas não informadas",min?`~${fmtDur(Math.max(1,Math.round(min/5)*5))} de leitura`:""].filter(Boolean).join(" · ");
-    return `<div class="prx-row">
-      <div class="prx-n">${i+1}</div>
-      ${c?`<img class="prx-cv" src="${c}" onclick="openPanel(${b.id},'info')">`:`<div class="prx-cv" onclick="openPanel(${b.id},'info')"></div>`}
-      <div class="prx-info" onclick="openPanel(${b.id},'info')"><div class="prx-t">${b.title}</div><div class="prx-a">${b.author||""}</div><div class="prx-m">${meta}</div></div>
-      <div class="prx-acts"><div class="prx-ar"><button aria-label="Subir" title="Subir" ${i===0?"disabled":""} onclick="filaMover(${b.id},-1)">▲</button><button aria-label="Descer" title="Descer" ${i===L.length-1?"disabled":""} onclick="filaMover(${b.id},1)">▼</button></div>
-      <button class="prx-go" onclick="startReading(${b.id})">▶ Começar a ler</button></div>
+    const meta=pg?`${pg} págs`+(min?` · ~${fmtDur(Math.max(1,Math.round(min/5)*5))}`:""):"";
+    return `<div class="book-card">
+      <div class="book-thumb-wrap prx-cv" onclick="openPanel(${b.id},'info')" title="Ver detalhes">
+        ${c?`<img class="book-thumb" src="${c}" alt="${b.title}">`:`<div class="prx-ph">${b.title}</div>`}
+        <div class="prx-bd">${i+1}º</div>
+      </div>
+      <div class="book-info" style="text-align:center">
+        <div class="book-title">${b.title}</div>
+        <div class="book-author">${b.author||""}</div>
+        ${meta?`<div class="prx-m">${meta}</div>`:""}
+      </div>
+      <div class="prx-acts">
+        <div class="prx-ar"><button aria-label="Ler antes" title="Ler antes" ${i===0?"disabled":""} onclick="filaMover(${b.id},-1)">◀</button><button aria-label="Ler depois" title="Ler depois" ${i===L.length-1?"disabled":""} onclick="filaMover(${b.id},1)">▶</button></div>
+        <button class="prx-go" onclick="startReading(${b.id})">▶ Começar</button>
+      </div>
     </div>`;
   }).join("");
   document.getElementById("prx-resumo").textContent=L.length
