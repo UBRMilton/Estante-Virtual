@@ -88,6 +88,61 @@ select.fsel{font-family:'DM Sans',sans-serif;font-size:12px;padding:6px 10px;bor
 .prog-bar{height:4px;background:var(--surface2);border-radius:2px;margin-top:6px}
 .prog-fill{height:100%;border-radius:2px;background:var(--accent);transition:width .4s}
 .prog-txt{font-size:11px;color:var(--text3);margin-top:3px}
+.pl-box{background:var(--accent-bg);border:1px solid var(--border);border-radius:var(--r-xs);padding:9px 10px}
+.pl-opc{font-weight:400;text-transform:none;letter-spacing:0;margin-left:4px}
+.pl-row{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text);flex-wrap:nowrap;white-space:nowrap}
+.fr .pl-row input,.pl-row input{width:64px!important;min-width:0;text-align:center;padding:6px 4px}
+.pl-hint{font-size:11px;color:var(--text3);margin-top:6px;line-height:1.4}
+.chg{margin-top:8px}
+.chg-trk{position:relative;height:26px}
+.chg-ln{position:absolute;left:0;right:14px;top:11px;height:4px;background:var(--surface2);border-radius:2px}
+.chg-fl{position:absolute;left:0;top:11px;height:4px;background:var(--accent);border-radius:2px}
+.chg-me{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);box-sizing:border-box}
+.chg-fim{position:absolute;right:-2px;top:0;font-size:15px;line-height:1}
+.chg-ends{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;font-size:11px;color:var(--text3);line-height:1.35}
+.chg-ends b{display:block;font-family:'Lora',serif;font-size:17px;font-weight:500;color:var(--accent)}
+.chg-sub{font-size:11px;color:var(--text3);margin-top:4px}
+.prx-card{max-width:760px}
+.prx-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.prx-resumo{font-size:12px;color:var(--text3);margin:4px 0 8px}
+.prx-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--border)}
+.prx-row:first-child{border-top:none}
+.prx-n{width:18px;flex-shrink:0;font-size:12px;color:var(--text3);text-align:center}
+.prx-cv{width:36px;height:54px;border-radius:3px;object-fit:cover;flex-shrink:0;background:var(--surface2);cursor:pointer}
+.prx-info{flex:1;min-width:0;cursor:pointer}
+.prx-t{font-size:14px;font-weight:500;color:var(--text)}
+.prx-a{font-size:12px;color:var(--text2)}
+.prx-m{font-size:11.5px;color:var(--text3);margin-top:2px}
+.prx-ar{display:flex;flex-direction:column;gap:3px}
+.prx-ar button{width:26px;height:21px;padding:0;font-size:10px;border:1px solid var(--border);background:var(--surface);color:var(--text2);border-radius:4px;cursor:pointer}
+.prx-ar button:disabled{opacity:.35;cursor:default}
+.prx-acts{display:flex;align-items:center;gap:12px}
+.prx-go{font-family:inherit;font-size:12px;font-weight:500;padding:6px 11px;border-radius:6px;border:1px solid var(--accent);background:var(--accent-bg);color:var(--accent);cursor:pointer;white-space:nowrap}
+.prx-vazio{font-size:13px;color:var(--text3);font-style:italic;padding:8px 0}
+.retro-ov{display:none;position:fixed;inset:0;z-index:400;background:var(--bg);overflow-y:auto}
+.retro-ov.open{display:block}
+.retro-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+.retro-pg{max-width:760px;margin:20px auto 40px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:26px 28px}
+.rt-h{font-family:'Lora',serif;font-size:28px;color:var(--text);line-height:1.15}
+.rt-s{font-size:13px;color:var(--text3);margin-top:2px}
+.rt-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 20px}
+.rt-k div{background:var(--bg);border-radius:var(--r-xs);padding:11px 13px}
+.rt-k b{display:block;font-family:'Lora',serif;font-size:25px;font-weight:500;color:var(--text)}
+.rt-k span{font-size:11.5px;color:var(--text2)}
+.rt-lb{font-size:11px;letter-spacing:.06em;color:var(--text3);margin:18px 0 8px;text-transform:uppercase}
+.rt-dz{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;font-size:13px}
+.rt-dz div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--border)}
+.rt-dz em{font-style:normal;color:var(--text2);white-space:nowrap}
+.rt-dz span{text-align:right;color:var(--text)}
+.rt-mo{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.rt-mo .rt-c{aspect-ratio:2/3;border-radius:3px;background:var(--surface2);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;color:var(--text2);padding:4px;line-height:1.25}
+.rt-mo img{width:100%;height:100%;object-fit:cover;display:block}
+.rt-nada{font-size:13px;color:var(--text3);font-style:italic}
+.rt-nota{font-size:11px;color:var(--text3);margin-top:16px}
+.retro-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){.retro-pg{margin:0;border-radius:0;border-left:none;border-right:none;padding:20px 16px}.rt-k{grid-template-columns:1fr 1fr}.rt-dz{grid-template-columns:1fr}.rt-h{font-size:24px}.prx-row{flex-wrap:wrap;row-gap:8px}.prx-acts{flex-basis:100%;padding-left:66px;gap:10px}.prx-ar{flex-direction:row}.prx-ar button{width:30px;height:26px}.prx-go{margin-left:auto}}
+.onde-ult{font-size:10.5px;color:var(--text3);margin-left:7px;white-space:nowrap}
+.onde-btn{display:inline-flex;align-items:center;gap:4px;margin-top:7px;font-family:inherit;font-size:11.5px;font-weight:500;padding:4px 9px;border-radius:6px;border:1px solid var(--accent);background:var(--accent-bg);color:var(--accent);cursor:pointer}
 .finish-btn{font-size:11px;margin-top:7px;padding:4px 10px;border-radius:20px;border:1px solid var(--accent);background:var(--accent-bg);color:var(--accent);cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:all .15s}
 .finish-btn:hover{background:var(--accent);color:#fff}
 
@@ -468,6 +523,7 @@ blockquote[data-pag]::after{content:"p. " attr(data-pag);display:block;text-alig
 
 <div class="tabs">
   <div class="tab active" onclick="goTo('estante')">Estante</div>
+  <div class="tab" onclick="goTo('proximas')">Próximas</div>
   <div class="tab" onclick="goTo('andamento')">Em andamento</div>
   <div class="tab" onclick="goTo('estatisticas')">Estatísticas</div>
   <div class="tab" onclick="abrirBusca()" title="Buscar em anotações, resenhas e resumos" style="margin-left:auto;color:var(--text2)">🔍<span class="tab-busca-txt"> Buscar</span></div>
@@ -542,6 +598,28 @@ blockquote[data-pag]::after{content:"p. " attr(data-pag);display:block;text-alig
   </div>
 </div>
 
+<!-- PRÓXIMAS LEITURAS -->
+<div class="page" id="page-proximas">
+  <div class="card prx-card">
+    <div class="prx-head"><div class="card-title" style="margin-bottom:0">Próximas leituras</div>
+      <button class="btn btn-sm" onclick="openAddModal('quero ler')">+ Adicionar livro</button></div>
+    <div class="prx-resumo" id="prx-resumo"></div>
+    <div id="prx-lista"></div>
+  </div>
+</div>
+
+<!-- RETROSPECTIVA -->
+<div id="retro" class="retro-ov" onclick="if(event.target===this)retroFechar()">
+  <div class="retro-bar">
+    <button class="btn btn-sm" onclick="retroFechar()">← Voltar</button>
+    <div style="display:flex;gap:6px;align-items:center">
+      <select class="fsel" id="retro-ano" onchange="renderRetro(+this.value)"></select>
+      <button class="btn btn-sm" id="retro-salvar" onclick="retroSalvarImagem()">Salvar imagem</button>
+    </div>
+  </div>
+  <div class="retro-pg" id="retro-pg"></div>
+</div>
+
 <!-- ESTATÍSTICAS -->
 <div class="page" id="page-estatisticas">
   <div class="stats-page" id="stats-page"></div>
@@ -554,7 +632,11 @@ blockquote[data-pag]::after{content:"p. " attr(data-pag);display:block;text-alig
     <div class="fr"><label>Título</label><input id="e-title" /></div>
     <div class="fr"><label>Autor</label><input id="e-author" /></div>
     <div class="fr"><label>Ano de leitura</label><input id="e-year" type="number" /></div>
-    <div class="fr"><label>Páginas</label><input id="e-pages" type="number" /></div>
+    <div class="fr"><label>Número de páginas</label><input id="e-pages" type="number" oninput="plHint('e')"/></div>
+    <div class="fr pl-box"><label>Páginas de leitura <span class="pl-opc">opcional</span></label>
+      <div class="pl-row">Da página <input id="e-pini" type="number" min="1" placeholder="1" oninput="plHint('e')"> até a <input id="e-pfim" type="number" min="1" placeholder="última" oninput="plHint('e')"></div>
+      <div class="pl-hint" id="e-plhint">Deixe em branco para considerar o livro inteiro.</div>
+    </div>
     <div class="fr"><label>Gênero</label>
       <select id="e-genre">
         <option value="">Selecione…</option>
@@ -612,13 +694,34 @@ blockquote[data-pag]::after{content:"p. " attr(data-pag);display:block;text-alig
 <div id="pg-mapa" role="dialog" aria-modal="true" aria-label="Mapa de personagens"></div>
 
 <!-- MODAL ADD -->
+<div class="overlay" id="modal-onde">
+  <div class="modal" style="width:300px">
+    <h3 style="margin-bottom:2px">Onde você está?</h3>
+    <div id="oe-livro" style="font-size:12px;color:var(--text3);margin-bottom:14px"></div>
+    <div class="fr"><label>Página atual</label><input id="oe-pag" type="number" inputmode="numeric" style="font-size:18px" onkeydown="if(event.key==='Enter')ondeSalvar()"/></div>
+    <div id="oe-err" style="font-size:11px;color:#c0392b;min-height:14px;margin:-6px 0 4px"></div>
+    <div id="oe-ref" style="font-size:11px;color:var(--text3);line-height:1.5"></div>
+    <div id="oe-faixa" style="display:none;margin-top:8px" class="pl-box">
+      <div class="pl-row">Da página <input id="oe-pini" type="number" min="1"> até a <input id="oe-pfim" type="number" min="1"></div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn" onclick="ondeFechar()">Cancelar</button>
+      <button class="btn btn-primary" onclick="ondeSalvar()">Calcular</button>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="modal-add">
   <div class="modal">
     <h3>Adicionar livro</h3>
     <div class="fr"><label>Título</label><input id="m-title" placeholder="Ex: Duna"/></div>
     <div class="fr"><label>Autor</label><input id="m-author" placeholder="Ex: Frank Herbert"/></div>
     <div class="fr"><label>Ano de leitura</label><input id="m-year" type="number" placeholder="2025"/></div>
-    <div class="fr"><label>Número de páginas</label><input id="m-pages" type="number" placeholder="Ex: 350"/></div>
+    <div class="fr"><label>Número de páginas</label><input id="m-pages" type="number" placeholder="Ex: 350" oninput="plHint('m')"/></div>
+    <div class="fr pl-box"><label>Páginas de leitura <span class="pl-opc">opcional</span></label>
+      <div class="pl-row">Da página <input id="m-pini" type="number" min="1" placeholder="1" oninput="plHint('m')"> até a <input id="m-pfim" type="number" min="1" placeholder="última" oninput="plHint('m')"></div>
+      <div class="pl-hint" id="m-plhint">Deixe em branco para considerar o livro inteiro.</div>
+    </div>
     <div class="fr"><label>Gênero</label>
       <select id="m-genre">
         <option value="">Selecione…</option>
@@ -834,30 +937,26 @@ function capaApagarFoto(id){
 }
 function fmtDur(m){const h=Math.floor(m/60),mm=m%60;return h>0?(mm>0?h+"h "+mm+"m":h+"h"):mm+"m"}
 function bookMins(b){return b.sessions.reduce((a,s)=>a+s.dur,0)}
-/* ritmo médio: minutos por página nos livros concluídos que têm páginas e tempo registrados */
-function ritmoMinPorPagina(){
+/* ── PREVISÃO DE TÉRMINO ──
+   Páginas de leitura: de b.pagIni (padrão 1) até b.pagFim (padrão: total de páginas).
+   Marcos: cada vez que você informa a página, guardo {pag, min, data}, sendo "min" o tempo
+   total já lido no livro naquele momento. O ritmo (min/página) vem desses marcos. */
+function faixaLeitura(b){
+  const tot=+b.pages||0, ini=+b.pagIni||1, fim=+b.pagFim||tot;
+  return fim>ini?{ini,fim,n:fim-ini}:null;
+}
+/* ritmo histórico: livros concluídos, usando só as páginas de leitura quando informadas */
+function ritmoMinPorPagina(excluirId){
   let m=0,p=0;
-  books.forEach(x=>{if(x.status==="concluído"&&+x.pages>0){const t=bookMins(x);if(t>0){m+=t;p+=+x.pages;}}});
+  books.forEach(x=>{
+    if(x.id===excluirId||x.status!=="concluído") return;
+    const f=faixaLeitura(x),t=bookMins(x);
+    if(f&&t>0){m+=t;p+=f.n;}
+  });
   return p>=100?m/p:null;
 }
-/* progresso estimado: páginas do livro × seu ritmo médio = tempo total previsto; compara com o tempo já lido */
-function progressoEstimado(b){
-  const r=ritmoMinPorPagina();
-  if(!r||!(+b.pages>0)) return null;
-  const total=+b.pages*r,lido=bookMins(b);
-  return {ritmo:r,total,lido,restante:Math.max(0,total-lido),pct:Math.min(99,Math.round(lido/total*100))};
-}
-/* previsão de término: tempo que falta (estimado) dividido pelo quanto você tem lido por dia
-   nas últimas 2 semanas (contando dias sem leitura) */
-function previsaoTermino(b){
-  const min=bookMins(b);
-  const est=progressoEstimado(b);
-  if(!est){
-    const msg=!(+b.pages>0)?"Informe o número de páginas (em ✏️ Editar) para ver a previsão de término.":"A previsão aparece depois que você concluir um livro com páginas e tempo registrados.";
-    return `<div class="prog-txt" style="color:var(--text3)">${msg}</div>`;
-  }
-  if(est.restante<=0) return `<div class="prog-txt" style="color:var(--accent)">Reta final: pelo seu ritmo médio, já deveria estar terminando.</div>`;
-  const restante=est.restante;
+/* minutos lidos por dia (todos os livros), nas últimas 2 semanas, contando dias sem leitura */
+function minutosPorDia(b){
   const hoje=new Date();hoje.setHours(0,0,0,0);
   const corte=new Date(hoje);corte.setDate(corte.getDate()-13);
   let rec=0;
@@ -865,13 +964,118 @@ function previsaoTermino(b){
   let porDia=rec/14;
   if(porDia<5){
     const ds=(b.sessions||[]).map(s=>parseDate(s.date)).filter(Boolean).sort((a,c)=>a-c);
-    if(ds.length){const dias=Math.max(1,Math.round((hoje-ds[0])/864e5)+1);porDia=min/dias;}
+    if(ds.length){const dias=Math.max(1,Math.round((hoje-ds[0])/864e5)+1);porDia=bookMins(b)/dias;}
   }
-  if(porDia<=0) return "";
-  const dias=Math.max(1,Math.ceil(restante/porDia));
-  const fim=new Date(hoje);fim.setDate(fim.getDate()+dias);
-  const quando=fim.toLocaleDateString("pt-BR",{day:"numeric",month:"short"}).replace(".","");
-  return `<div class="prog-txt" style="color:var(--accent)" title="Faltam ~${fmtDur(Math.round(restante))} de leitura, no seu ritmo das últimas 2 semanas (${fmtDur(Math.round(porDia))} por dia)">Previsão: termina por volta de ${quando} (≈ ${dias} ${dias===1?"dia":"dias"}) · faltam ~${fmtDur(Math.round(restante))}</div>`;
+  return porDia;
+}
+const PREV_K=30, PREV_MEIA=80;
+function previsaoLivro(b){
+  const f=faixaLeitura(b);
+  const marcos=(b.marcos||[]).filter(m=>+m.pag>0).slice().sort((x,y)=>x.min-y.min||x.pag-y.pag);
+  if(!f||!marcos.length) return {f,semMarco:true};
+  /* trechos entre marcos: o primeiro parte da página inicial com 0 minutos */
+  let ant={pag:f.ini,min:0};const tr=[];
+  marcos.forEach(m=>{const dp=m.pag-ant.pag,dm=m.min-ant.min;if(dp>0&&dm>=0)tr.push({dp,dm,meio:(m.pag+ant.pag)/2});if(m.pag>ant.pag)ant=m;});
+  const ult=marcos[marcos.length-1];
+  /* páginas recentes pesam mais: o peso cai pela metade a cada 80 páginas para trás */
+  let sw=0,sm=0;
+  tr.forEach(t=>{const w=Math.pow(.5,Math.max(0,ult.pag-t.meio)/PREV_MEIA);sw+=w*t.dp;sm+=w*t.dm;});
+  const ritmoLivro=sw>0?sm/sw:null;
+  /* âncora: o ritmo histórico vale como 30 páginas lidas e perde peso conforme o livro avança */
+  const hist=ritmoMinPorPagina(b.id);
+  let ritmo;
+  if(ritmoLivro!=null&&hist!=null) ritmo=(PREV_K*hist+sw*ritmoLivro)/(PREV_K+sw);
+  else ritmo=ritmoLivro!=null?ritmoLivro:hist;
+  if(!ritmo||ritmo<=0) return {f,semRitmo:true,ult};
+  /* página atual: a informada, mais o que foi lido desde então */
+  const extra=Math.max(0,bookMins(b)-ult.min);
+  const pagAtual=Math.min(f.fim,ult.pag+extra/ritmo);
+  const estimada=extra>=5&&pagAtual-ult.pag>=1;
+  const pct=Math.max(0,Math.min(100,(pagAtual-f.ini)/f.n*100));
+  const faltaMin=Math.max(0,(f.fim-pagAtual)*ritmo);
+  const porDia=minutosPorDia(b);
+  if(faltaMin<=0||porDia<=0) return {f,ult,pagAtual,estimada,pct,ritmo,faltaMin,fim:null};
+  const dias=Math.max(1,Math.ceil(faltaMin/porDia));
+  /* faixa: larga no começo e mais estreita conforme você lê; cresce se a página informada está velha */
+  const spread=Math.min(.6,.12+.5/Math.sqrt(1+sw/25)+(estimada?.1:0));
+  const d1=Math.max(1,Math.floor(dias*(1-spread))),d2=Math.max(dias,Math.ceil(dias*(1+spread)));
+  return {f,ult,pagAtual,estimada,pct,ritmo,faltaMin,porDia,dias,d1,d2};
+}
+function dataEmDias(n,longo){
+  const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);
+  return d.toLocaleDateString("pt-BR",longo?{day:"numeric",month:"long"}:{day:"numeric",month:"short"}).replace(".","");
+}
+function linhaChegada(b){
+  const pv=previsaoLivro(b);
+  const btn=(t)=>`<button class="onde-btn" onclick="event.stopPropagation();ondeAbrir(${b.id})">📍 ${t}</button>`;
+  if(!pv.f) return `<div class="prog-txt">${fmtDur(bookMins(b))} lidas</div><div class="prog-txt">Informe o número de páginas (em ✏️ Editar) para ver a previsão.</div>`;
+  if(pv.semMarco) return `<div class="prog-txt">${fmtDur(bookMins(b))} lidas</div><div class="prog-txt">Informe a página para ver a previsão de término.</div>${btn("Onde estou?")}`;
+  if(pv.semRitmo) return `<div class="prog-txt">Leia um pouco e informe a página de novo para calcular o ritmo.</div>${btn("Atualizar página")}`;
+  const pag=Math.round(pv.pagAtual),pct=Math.round(pv.pct);
+  const voce=pv.estimada?`pág. ~${pag} (estimada)`:`pág. ${pag}`;
+  const chegada=pv.dias?`<b>${dataEmDias(pv.dias)}</b>`:(pv.faltaMin>0?`<b>—</b>`:`<b>reta final</b>`);
+  const sub=pv.dias?`entre ${dataEmDias(pv.d1)} e ${dataEmDias(pv.d2)} · faltam ~${fmtDur(Math.round(pv.faltaMin))}`:(pv.faltaMin>0?`faltam ~${fmtDur(Math.round(pv.faltaMin))} · leia alguns dias para estimar a data`:`faltam poucas páginas`);
+  const dica=`Ritmo neste livro: ${pv.ritmo.toFixed(1).replace(".",",")} min/pág · ${pct}% da leitura · ${fmtDur(bookMins(b))} lidas`+(pv.porDia?` · você tem lido ${fmtDur(Math.round(pv.porDia))} por dia`:"");
+  const marco=`última: pág. ${pv.ult.pag}${pv.ult.data?", em "+pv.ult.data.slice(0,5):""}`;
+  return `<div class="chg" title="${dica}">
+    <div class="chg-trk"><div class="chg-ln"></div><div class="chg-fl" style="width:calc((100% - 14px) * ${pct/100})"></div><div class="chg-me" style="left:calc((100% - 14px) * ${pct/100})"></div><div class="chg-fim">🏁</div></div>
+    <div class="chg-ends"><span>Você · ${voce}</span><span style="text-align:right">Chegada${chegada}</span></div>
+    <div class="chg-sub">${sub}</div>
+  </div>${btn("Atualizar página")}${pv.estimada?`<span class="onde-ult">${marco}</span>`:""}`;
+}
+/* janela "Onde estou?" */
+var _ondeId=null;
+function ondeAbrir(id){
+  const b=books.find(x=>x.id===id);if(!b)return;
+  _ondeId=id;
+  const f=faixaLeitura(b),pv=previsaoLivro(b);
+  document.getElementById("oe-livro").textContent=b.title;
+  document.getElementById("oe-pag").value=pv.pagAtual?Math.round(pv.pagAtual):"";
+  document.getElementById("oe-err").textContent="";
+  document.getElementById("oe-pini").value=+b.pagIni||1;
+  document.getElementById("oe-pfim").value=+b.pagFim||+b.pages||"";
+  const semFaixa=!f;
+  document.getElementById("oe-faixa").style.display=semFaixa?"block":"none";
+  document.getElementById("oe-ref").innerHTML=semFaixa
+    ?"Informe também em que páginas a leitura começa e termina (sem capa, sumário e notas finais)."
+    :`Leitura da pág. ${f.ini} à ${f.fim} · <a href="#" style="color:var(--accent)" onclick="document.getElementById('oe-faixa').style.display='block';this.parentNode.textContent='Ajuste as páginas de leitura, se precisar:';return false">alterar</a>`;
+  document.getElementById("modal-onde").classList.add("open");
+  setTimeout(()=>{const i=document.getElementById("oe-pag");i.focus();i.select();},50);
+}
+function ondeFechar(){document.getElementById("modal-onde").classList.remove("open");_ondeId=null;}
+function ondeSalvar(){
+  const b=books.find(x=>x.id===_ondeId);if(!b)return;
+  const err=document.getElementById("oe-err");
+  let ini=parseInt(document.getElementById("oe-pini").value)||1;
+  let fim=parseInt(document.getElementById("oe-pfim").value)||(+b.pages||0);
+  if(!fim||fim<=ini){err.textContent="A página final da leitura precisa ser maior que a inicial.";return;}
+  if(+b.pages>0&&fim>+b.pages){err.textContent="A página final passa do total do livro ("+b.pages+").";return;}
+  const pag=parseInt(document.getElementById("oe-pag").value);
+  if(!pag||pag<ini||pag>fim){err.textContent="Digite uma página entre "+ini+" e "+fim+".";return;}
+  if(!(+b.pages>0)) b.pages=fim;
+  b.pagIni=ini>1?ini:null; b.pagFim=fim!==+b.pages?fim:null;
+  const min=bookMins(b);
+  b.marcos=(b.marcos||[]).filter(m=>!(m.min===min));
+  b.marcos.push({pag,min,data:todayStr()});
+  ondeFechar();saveData();renderAndamento();
+}
+/* dica no cadastro/edição */
+function plHint(p){
+  const tot=parseInt(document.getElementById(p+"-pages").value)||0;
+  const iv=document.getElementById(p+"-pini").value,fv=document.getElementById(p+"-pfim").value;
+  const el=document.getElementById(p+"-plhint");if(!el)return;
+  if(!iv&&!fv){el.style.color="";el.textContent="Deixe em branco para considerar o livro inteiro.";return;}
+  const ini=parseInt(iv)||1,fim=parseInt(fv)||tot;
+  if(fim&&fim<=ini){el.style.color="#c0392b";el.textContent="A página final precisa ser maior que a inicial.";return;}
+  if(tot&&fim>tot){el.style.color="#c0392b";el.textContent="A página final passa do total do livro.";return;}
+  el.style.color="";
+  const n=fim-ini+1,fora=tot?tot-n:0;
+  el.textContent=fim?(n+" páginas de leitura"+(fora>0?" · "+fora+" ficam fora da conta":"")):"Informe o número de páginas.";
+}
+function plLer(p,tot){
+  const ini=parseInt(document.getElementById(p+"-pini").value)||null;
+  const fim=parseInt(document.getElementById(p+"-pfim").value)||null;
+  return {pagIni:ini&&ini>1?ini:null,pagFim:fim&&(!tot||fim<tot)&&(!ini||fim>ini)?fim:null};
 }
 function totalHoursMins(){return books.reduce((a,b)=>a+bookMins(b),0)}
 function totalHours(){return fmtDur(totalHoursMins())}
@@ -959,15 +1163,13 @@ function renderAndamento(){
     document.getElementById("timer-today-lbl").textContent="";
   } else {
     area.innerHTML=lendo.map(b=>{
-      const c=cov(b);const est=progressoEstimado(b);
+      const c=cov(b);
       return `<div class="pick-item ${selBookId===b.id?"sel":""}" onclick="selectBook(${b.id})">
         ${c?`<img class="pick-cover" src="${c}">`:`<div class="pick-cover-ph"></div>`}
         <div style="flex:1;min-width:0">
           <div class="pick-title">${b.title}</div>
           <div class="pick-auth">${b.author}</div>
-          ${est?`<div class="prog-bar" title="Estimativa: ${b.pages} páginas × seu ritmo médio (${est.ritmo.toFixed(1).replace(".",",")} min por página nos livros concluídos)"><div class="prog-fill" style="width:${est.pct}%"></div></div>`:""}
-          <div class="prog-txt">${est?`≈ ${est.pct}% (estimado) · `:""}${fmtDur(bookMins(b))} lidas</div>
-          ${previsaoTermino(b)}
+          ${linhaChegada(b)}
           <div style="display:flex;gap:6px;margin-top:6px">
             <button class="finish-btn" onclick="finishBook(event,${b.id})" style="flex:1">✓ Finalizar leitura</button>
             <button class="finish-btn" onclick="event.stopPropagation();openPanel(${b.id},'notas')" style="flex:1;background:var(--surface2);color:var(--text1);border:1px solid var(--border)">📝 Anotações</button>
@@ -978,13 +1180,9 @@ function renderAndamento(){
     if(!selBookId||!lendo.find(b=>b.id===selBookId))selectBook(lendo[0].id);
   }
   document.getElementById("wants-area").innerHTML=quer.length?
-    `<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
-      <div style="font-size:11px;font-weight:500;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px">Quero ler</div>`+
-      quer.map(b=>{const c=cov(b);return `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)">
-        ${c?`<img style="width:24px;height:34px;object-fit:cover;border-radius:3px" src="${c}">`:`<div style="width:24px;height:34px;background:var(--surface2);border-radius:3px"></div>`}
-        <div><div style="font-size:12px;font-weight:500">${b.title}</div><div style="font-size:11px;color:var(--text3)">${b.author}</div></div>
-        <button class="btn btn-sm" style="margin-left:auto" onclick="startReading(${b.id})">Começar</button>
-      </div>`;}).join("")+`</div>`:"";
+    `<div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <span style="font-size:12px;color:var(--text3)">${quer.length} ${quer.length===1?"livro":"livros"} na fila de próximas leituras</span>
+      <button class="btn btn-sm" onclick="goTo('proximas')">Ver fila →</button></div>`:"";
 }
 function selectBook(id){
   selBookId=id;
@@ -996,11 +1194,157 @@ function finishBook(e,id){
   e.stopPropagation();
   if(!confirm("Marcar como concluído e mover para a Estante?"))return;
   if(timerState!=="stopped"&&selBookId===id) timerFinalizar();
-  books.find(x=>x.id===id).status="concluído";
+  const bf=books.find(x=>x.id===id);bf.status="concluído";bf.concluidoEm=todayStr();
   if(selBookId===id)selBookId=null;
   updateTopStats();populateFilters();renderShelf();renderAndamento();renderHistory();saveData();
 }
-function startReading(id){books.find(x=>x.id===id).status="lendo";updateTopStats();populateFilters();renderShelf();renderAndamento();saveData();}
+function startReading(id){
+  const b=books.find(x=>x.id===id);if(!b)return;
+  b.status="lendo";delete b.fila;
+  updateTopStats();populateFilters();renderShelf();saveData();
+  if(timerState==="stopped")selBookId=id;
+  goTo("andamento");
+  if(timerState==="stopped")selectBook(id);
+  if(typeof toast==="function")toast("“"+b.title+"” está em andamento");
+}
+
+/* ── PRÓXIMAS LEITURAS ── */
+function filaOrdenada(){
+  return books.filter(b=>b.status==="quero ler").sort((a,b)=>((a.fila??1e9)-(b.fila??1e9))||(a.id-b.id));
+}
+function filaMover(id,d){
+  const L=filaOrdenada(),i=L.findIndex(b=>b.id===id),j=i+d;
+  if(i<0||j<0||j>=L.length)return;
+  [L[i],L[j]]=[L[j],L[i]];L.forEach((b,k)=>b.fila=k);
+  saveData();renderProximas();
+}
+function renderProximas(){
+  const L=filaOrdenada(),r=ritmoMinPorPagina();
+  let tp=0,tm=0;
+  const linhas=L.map((b,i)=>{
+    const f=faixaLeitura(b),pg=f?f.n+1:0;tp+=pg;
+    const min=r&&pg?pg*r:0;tm+=min;
+    const c=cov(b);
+    const meta=[pg?`${pg} págs`:"páginas não informadas",min?`~${fmtDur(Math.max(1,Math.round(min/5)*5))} de leitura`:""].filter(Boolean).join(" · ");
+    return `<div class="prx-row">
+      <div class="prx-n">${i+1}</div>
+      ${c?`<img class="prx-cv" src="${c}" onclick="openPanel(${b.id},'info')">`:`<div class="prx-cv" onclick="openPanel(${b.id},'info')"></div>`}
+      <div class="prx-info" onclick="openPanel(${b.id},'info')"><div class="prx-t">${b.title}</div><div class="prx-a">${b.author||""}</div><div class="prx-m">${meta}</div></div>
+      <div class="prx-acts"><div class="prx-ar"><button aria-label="Subir" title="Subir" ${i===0?"disabled":""} onclick="filaMover(${b.id},-1)">▲</button><button aria-label="Descer" title="Descer" ${i===L.length-1?"disabled":""} onclick="filaMover(${b.id},1)">▼</button></div>
+      <button class="prx-go" onclick="startReading(${b.id})">▶ Começar a ler</button></div>
+    </div>`;
+  }).join("");
+  document.getElementById("prx-resumo").textContent=L.length
+    ?`${L.length} ${L.length===1?"livro":"livros"} na fila`+(tp?` · ${tp.toLocaleString("pt-BR")} páginas`:"")+(tm?` · ~${Math.round(tm/60)}h de leitura no seu ritmo`:"")
+    :"";
+  document.getElementById("prx-lista").innerHTML=L.length?linhas
+    :`<div class="prx-vazio">Nenhum livro na fila. Cadastre livros que você tem e ainda não leu com o status “Quero ler”.</div>`;
+}
+
+/* ── RETROSPECTIVA DO ANO ── */
+function anoDe(str){const p=String(str||"").split("/");return p.length===3?+p[2]:null}
+function anoConclusao(b){
+  if(b.concluidoEm)return anoDe(b.concluidoEm);
+  if(b.year)return +b.year;
+  const s=(b.sessions||[]).map(x=>histChave(x.date)).sort().pop();
+  return s?+s.slice(0,4):null;
+}
+function chaveConclusao(b){
+  if(b.concluidoEm)return histChave(b.concluidoEm);
+  const s=(b.sessions||[]).map(x=>histChave(x.date)).sort().pop();
+  return s||("0000"+String(b.id).padStart(6,"0"));
+}
+function anosRetro(){
+  const S=new Set();
+  books.forEach(b=>{(b.sessions||[]).forEach(s=>{const a=anoDe(s.date);if(a)S.add(a)});if(b.status==="concluído"){const a=anoConclusao(b);if(a)S.add(a)}});
+  return [...S].sort((a,b)=>b-a);
+}
+function retroAbrir(){
+  const anos=anosRetro(),atual=new Date().getFullYear();
+  if(!anos.includes(atual))anos.unshift(atual);
+  const sel=document.getElementById("retro-ano");
+  sel.innerHTML=anos.map(a=>`<option value="${a}">${a}</option>`).join("");
+  sel.value=atual;renderRetro(atual);
+  document.getElementById("retro").classList.add("open");document.body.style.overflow="hidden";
+}
+function retroFechar(){document.getElementById("retro").classList.remove("open");document.body.style.overflow="";}
+function maisFrequente(arr){const m={};arr.forEach(x=>{if(x)m[x]=(m[x]||0)+1});let best=null;Object.entries(m).forEach(([k,v])=>{if(!best||v>best[1])best=[k,v]});return best}
+function renderRetro(ano){
+  const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  const sess=[];books.forEach(b=>(b.sessions||[]).forEach(s=>{if(anoDe(s.date)===ano)sess.push({...s,b})}));
+  const lidos=books.filter(b=>b.status==="concluído"&&anoConclusao(b)===ano).sort((a,b)=>chaveConclusao(a)<chaveConclusao(b)?-1:1);
+  const mins=sess.reduce((a,s)=>a+(+s.dur||0),0);
+  const dias=[...new Set(sess.map(s=>histChave(s.date)))].sort();
+  const paginas=lidos.reduce((a,b)=>a+(+b.pages||0),0);
+  const porMes=Array(12).fill(0);sess.forEach(s=>{const m=+String(s.date).split("/")[1]-1;if(m>=0&&m<12)porMes[m]+=(+s.dur||0)});
+  const nome=(document.getElementById("user-name")||{}).textContent||"";
+  // colunas por mês
+  const mx=Math.max(...porMes),iMax=porMes.indexOf(mx),fz=window.innerWidth<600?17:11;
+  let svg="";
+  porMes.forEach((v,i)=>{const w=32,x=12+i*49,hh=mx?Math.round(v/mx*104):0,y=122-hh,hv=v/60;
+    const rot=v?(hv>=10?Math.round(hv)+"h":(hv>=1?hv.toFixed(1).replace(".",",")+"h":Math.round(v)+"m")):"";
+    svg+=(v?`<rect x="${x}" y="${y}" width="${w}" height="${Math.max(hh,2)}" rx="3" fill="${i===iMax?"#3a6b4f":"#cfdcd3"}"/>`:`<rect x="${x}" y="120" width="${w}" height="2" rx="1" fill="#e5e0d8"/>`)+
+      (rot?`<text x="${x+w/2}" y="${y-6}" text-anchor="middle" font-size="${fz}" fill="#6b6457" font-family="DM Sans,sans-serif">${rot}</text>`:"")+
+      `<text x="${x+w/2}" y="${fz>11?146:140}" text-anchor="middle" font-size="${fz}" fill="#a09880" font-family="DM Sans,sans-serif">${MES[i]}</text>`;});
+  // maior sequência
+  let seq=0,cur=0,prev=null;
+  dias.forEach(k=>{const d=new Date(k+"T12:00:00");cur=(prev&&Math.round((d-prev)/864e5)===1)?cur+1:1;seq=Math.max(seq,cur);prev=d});
+  // destaques
+  const dz=[];
+  if(mx)dz.push(["Mês mais forte",`${MESES_PT[iMax]} · ${fmtDur(Math.round(mx))}`]);
+  if(seq>1)dz.push(["Maior sequência",`${seq} dias seguidos`]);
+  const pont=b=>b.estrelas!=null&&b.estrelas!==""?+b.estrelas*2:(b.nota!=null&&b.nota!==""?+b.nota:null);
+  const comNota=lidos.filter(b=>pont(b)!=null).sort((a,b)=>pont(b)-pont(a));
+  if(comNota.length){const b=comNota[0];dz.push(["Melhor nota",`${b.title} · ${b.estrelas!=null&&b.estrelas!==""?String(b.estrelas).replace(".",",")+" ★":b.nota+"/10"}`])}
+  const longo=lidos.filter(b=>+b.pages).sort((a,b)=>b.pages-a.pages)[0];
+  if(longo)dz.push(["Livro mais longo",`${longo.title} · ${longo.pages} p.`]);
+  const dur=lidos.filter(b=>(b.sessions||[]).length).map(b=>{const k=b.sessions.map(s=>histChave(s.date)).sort();return [b,Math.round((new Date(k[k.length-1]+"T12:00:00")-new Date(k[0]+"T12:00:00"))/864e5)+1]}).sort((a,b)=>a[1]-b[1]);
+  if(dur.length>1)dz.push(["Leitura mais rápida",`${dur[0][0].title} · ${dur[0][1]} ${dur[0][1]===1?"dia":"dias"}`]);
+  const gen=maisFrequente(lidos.map(b=>b.genre));
+  if(gen)dz.push(["Gênero mais lido",`${gen[0]} · ${gen[1]} ${gen[1]===1?"livro":"livros"}`]);
+  const aut=maisFrequente(lidos.map(b=>b.author));
+  if(aut&&aut[1]>1)dz.push(["Autor mais lido",`${aut[0]} · ${aut[1]} livros`]);
+  const comRitmo=lidos.filter(b=>bookMins(b)>0&&faixaLeitura(b));
+  const rp=comRitmo.reduce((a,b)=>a+faixaLeitura(b).n+1,0);
+  if(rp>=100)dz.push(["Ritmo médio",`${(comRitmo.reduce((a,b)=>a+bookMins(b),0)/rp).toFixed(1).replace(".",",")} min por página`]);
+  const mos=lidos.map(b=>{const c=cov(b);return `<div class="rt-c" title="${b.title}">${c?`<img src="${c}" alt="${b.title}">`:b.title}</div>`}).join("");
+  const semHoras=lidos.filter(b=>!(b.sessions||[]).length).length;
+  document.getElementById("retro-pg").innerHTML=`
+    <div class="rt-h">Seu ano de leitura</div><div class="rt-s">${ano}${nome?" · "+nome:""}</div>
+    <div class="rt-k">
+      <div><b>${lidos.length}</b><span>${lidos.length===1?"livro concluído":"livros concluídos"}</span></div>
+      <div><b>${paginas.toLocaleString("pt-BR")}</b><span>páginas</span></div>
+      <div><b>${Math.round(mins/60)}h</b><span>de leitura</span></div>
+      <div><b>${dias.length}</b><span>dias com leitura</span></div>
+    </div>
+    <div class="rt-lb">Horas por mês</div>
+    ${mx?`<svg viewBox="0 0 600 ${fz>11?152:150}" width="100%" role="img" aria-label="Horas lidas por mês">${svg}</svg>`:`<div class="rt-nada">Nenhuma sessão registrada em ${ano}.</div>`}
+    ${dz.length?`<div class="rt-lb">Destaques</div><div class="rt-dz">${dz.map(([k,v])=>`<div><em>${k}</em><span>${v}</span></div>`).join("")}</div>`:""}
+    <div class="rt-lb">O ano em capas · ordem de conclusão</div>
+    ${lidos.length?`<div class="rt-mo">${mos}</div>`:`<div class="rt-nada">Nenhum livro concluído em ${ano}.</div>`}
+    ${semHoras?`<div class="rt-nota">${semHoras} ${semHoras===1?"livro concluído não tem":"livros concluídos não têm"} sessões registradas no cronômetro — ${semHoras===1?"entra":"entram"} na contagem de livros e páginas, mas não nas horas.</div>`:""}`;
+}
+function retroSalvarImagem(){
+  const btn=document.getElementById("retro-salvar"),txt=btn.textContent;btn.textContent="Gerando…";btn.disabled=true;
+  const fim=()=>{btn.textContent=txt;btn.disabled=false};
+  const gerar=()=>{
+    const el=document.getElementById("retro-pg"),ano=document.getElementById("retro-ano").value;
+    html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false}).then(cv=>{
+      cv.toBlob(async blob=>{
+        const nomeArq=`retrospectiva-${ano}.png`;
+        try{
+          const f=new File([blob],nomeArq,{type:"image/png"});
+          if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){await navigator.share({files:[f],title:"Minha retrospectiva "+ano});fim();return}
+        }catch(e){if(e&&e.name==="AbortError"){fim();return}}
+        const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nomeArq;document.body.appendChild(a);a.click();a.remove();
+        setTimeout(()=>URL.revokeObjectURL(a.href),4000);fim();
+      },"image/png");
+    }).catch(e=>{console.error(e);alert("Não consegui gerar a imagem agora. Tente de novo com internet.");fim()});
+  };
+  if(window.html2canvas)return gerar();
+  const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+  s.onload=gerar;s.onerror=()=>{alert("Sem conexão para gerar a imagem.");fim()};document.head.appendChild(s);
+}
 
 /* ── HISTÓRICO ── */
 var _histLimite=40,_histFiltro=null;
@@ -1079,7 +1423,12 @@ function renderStats(){
   const maxBook=books.reduce((a,b)=>bookMins(b)>bookMins(a)?b:a,{title:"—",sessions:[]});
 
   /* ── KPIs ── */
-  let html=`<div class="kpi-row">
+  const anoAtual=now.getFullYear();
+  let html=`<div class="card retro-cta" style="padding:16px 20px">
+    <div><div style="font-family:'Lora',serif;font-size:16px;color:var(--text)">Retrospectiva ${anoAtual}</div><div style="font-size:12px;color:var(--text3)">Seu ano de leitura em uma página — dá para salvar como imagem.</div></div>
+    <button class="btn btn-sm" onclick="retroAbrir()">Ver retrospectiva →</button>
+  </div>
+  <div class="kpi-row">
     <div class="kpi"><div class="kpi-val">${fmtDur(totalMins)}</div><div class="kpi-lbl">Total lido</div><div class="kpi-sub">${diasLidos} dias com leitura</div></div>
     <div class="kpi"><div class="kpi-val">${fmtDur(weekMins)}</div><div class="kpi-lbl">Últimos 7 dias</div><div class="kpi-sub">${fmtDur(monthMins)} este mês</div></div>
     <div class="kpi"><div class="kpi-val">${fmtDur(avgPerDay)}</div><div class="kpi-lbl">Média por dia lido</div><div class="kpi-sub">Nos dias em que leu</div></div>
@@ -1308,6 +1657,9 @@ function openEditModal(){
   document.getElementById("e-author").value=b.author||"";
   document.getElementById("e-year").value=b.year||"";
   document.getElementById("e-pages").value=b.pages||"";
+  document.getElementById("e-pini").value=b.pagIni||"";
+  document.getElementById("e-pfim").value=b.pagFim||"";
+  plHint("e");
   document.getElementById("e-genre").value=b.genre||"";
   document.getElementById("e-status").value=b.status||"lendo";
   capaReset("e",cov(b),b.cover||"");
@@ -1320,6 +1672,7 @@ function saveEditBook(){
   b.author=document.getElementById("e-author").value.trim()||b.author;
   b.year=parseInt(document.getElementById("e-year").value)||b.year;
   b.pages=parseInt(document.getElementById("e-pages").value)||null;
+  Object.assign(b,plLer("e",b.pages||0));
   b.genre=document.getElementById("e-genre").value||b.genre;
   b.status=document.getElementById("e-status").value;
   const ce=_capaEstado.e;
@@ -1517,7 +1870,7 @@ function addChapter(bookId){
 }
 
 /* ── MODAL ADD ── */
-function openAddModal(){capaReset("m","","");document.getElementById("modal-add").classList.add("open")}
+function openAddModal(st){capaReset("m","","");if(typeof st==="string")document.getElementById("m-status").value=st;["m-pini","m-pfim"].forEach(i=>document.getElementById(i).value="");plHint("m");document.getElementById("modal-add").classList.add("open")}
 function closeAddModal(){document.getElementById("modal-add").classList.remove("open")}
 function addBook(){
   const title=document.getElementById("m-title").value.trim();if(!title){alert("Digite o título.");return}
@@ -1527,6 +1880,7 @@ function addBook(){
     author:document.getElementById("m-author").value.trim()||"Autor",
     year:parseInt(document.getElementById("m-year").value)||null,
     pages:parseInt(document.getElementById("m-pages").value)||null,
+    ...plLer("m",parseInt(document.getElementById("m-pages").value)||0),
     genre:document.getElementById("m-genre").value||"",
     status:document.getElementById("m-status").value,
     nota:null,cover:foto?"":document.getElementById("m-cover").value.trim(),
@@ -2158,10 +2512,12 @@ function goTo(name){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
   document.getElementById("page-"+name).classList.add("active");
-  const idx=["estante","andamento","estatisticas"].indexOf(name);
+  const idx=["estante","proximas","andamento","estatisticas"].indexOf(name);
   document.querySelectorAll(".tab")[idx].classList.add("active");
   if(name==="andamento"){renderAndamento();renderHistory()}
   if(name==="estatisticas")renderStats();
+  if(name==="proximas")renderProximas();
+  window.scrollTo(0,0);
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -2600,7 +2956,7 @@ updateTopStats();populateFilters();renderShelf();
   </div>
 </div>
 <style>
-@media(max-width:640px){.tabs{padding:0 10px}.tab{padding:11px 11px}.tab-busca-txt{display:none}
+@media(max-width:640px){.tabs{padding:0 6px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{padding:11px 8px;font-size:12.5px}.tab-busca-txt{display:none}
 .topbar{padding:0 14px;gap:10px}.brand{font-size:17px}#user-name{display:none}.top-stats{gap:12px}.save-ind{display:none}.tst-n{font-size:13px}.tst-l{font-size:8.5px;letter-spacing:.03em}.page{padding:18px 14px}}
 @media(max-width:700px){#editor-scroll{padding:12px 6px 40px!important}#editor-body{padding:28px 22px!important;min-height:80vh!important}}
 </style>
