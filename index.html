@@ -1183,6 +1183,7 @@ function renderAndamento(){
     `<div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px">
       <span style="font-size:12px;color:var(--text3)">${quer.length} ${quer.length===1?"livro":"livros"} na fila de próximas leituras</span>
       <button class="btn btn-sm" onclick="goTo('proximas')">Ver fila →</button></div>`:"";
+  renderProximas();
 }
 function selectBook(id){
   selBookId=id;
