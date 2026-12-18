@@ -963,19 +963,24 @@ function ritmoMinPorPagina(excluirId){
   return p>=100?m/p:null;
 }
 /* minutos lidos por dia (todos os livros), nas últimas 2 semanas, contando dias sem leitura */
+/* minutos lidos por dia (todos os livros). A janela começa no início deste livro (no máximo 14 dias
+   para trás), para que pausas antes dele — viagem, intervalo entre livros — não derrubem a média.
+   Se você ainda não leu hoje, a conta vai até ontem. */
 function minutosPorDia(b){
   const hoje=new Date();hoje.setHours(0,0,0,0);
-  const corte=new Date(hoje);corte.setDate(corte.getDate()-13);
-  let rec=0;
-  books.forEach(x=>(x.sessions||[]).forEach(s=>{const d=parseDate(s.date);if(d&&d>=corte&&d<=hoje)rec+=s.dur||0;}));
-  let porDia=rec/14;
-  if(porDia<5){
-    const ds=(b.sessions||[]).map(s=>parseDate(s.date)).filter(Boolean).sort((a,c)=>a-c);
-    if(ds.length){const dias=Math.max(1,Math.round((hoje-ds[0])/864e5)+1);porDia=bookMins(b)/dias;}
-  }
-  return porDia;
+  const dia=s=>{const d=parseDate(s.date);if(d)d.setHours(0,0,0,0);return d};
+  let ini=new Date(hoje);ini.setDate(ini.getDate()-13);
+  const ds=(b.sessions||[]).map(dia).filter(Boolean).sort((a,c)=>a-c);
+  if(ds.length&&ds[0]>ini)ini=ds[0];
+  const todas=[];books.forEach(x=>(x.sessions||[]).forEach(s=>{const d=dia(s);if(d)todas.push([d,+s.dur||0])}));
+  let fim=new Date(hoje);
+  if(!todas.some(([d,m])=>m>0&&+d===+hoje))fim.setDate(fim.getDate()-1);
+  if(fim<ini)fim=new Date(ini);
+  const dias=Math.round((fim-ini)/864e5)+1;
+  const rec=todas.reduce((a,[d,m])=>a+(d>=ini&&d<=fim?m:0),0);
+  return rec/dias;
 }
-const PREV_K=30, PREV_MEIA=80;
+const PREV_K=10, PREV_MEIA=80;
 function previsaoLivro(b){
   const f=faixaLeitura(b);
   const marcos=(b.marcos||[]).filter(m=>+m.pag>0).slice().sort((x,y)=>x.min-y.min||x.pag-y.pag);
@@ -988,7 +993,7 @@ function previsaoLivro(b){
   let sw=0,sm=0;
   tr.forEach(t=>{const w=Math.pow(.5,Math.max(0,ult.pag-t.meio)/PREV_MEIA);sw+=w*t.dp;sm+=w*t.dm;});
   const ritmoLivro=sw>0?sm/sw:null;
-  /* âncora: o ritmo histórico vale como 30 páginas lidas e perde peso conforme o livro avança */
+  /* âncora: o ritmo histórico vale como 10 páginas lidas e perde peso conforme o livro avança */
   const hist=ritmoMinPorPagina(b.id);
   let ritmo;
   if(ritmoLivro!=null&&hist!=null) ritmo=(PREV_K*hist+sw*ritmoLivro)/(PREV_K+sw);
@@ -1002,7 +1007,7 @@ function previsaoLivro(b){
   const faltaMin=Math.max(0,(f.fim-pagAtual)*ritmo);
   const porDia=minutosPorDia(b);
   if(faltaMin<=0||porDia<=0) return {f,ult,pagAtual,estimada,pct,ritmo,faltaMin,fim:null};
-  const dias=Math.max(1,Math.ceil(faltaMin/porDia));
+  const dias=Math.max(1,Math.round(faltaMin/porDia));
   /* faixa: larga no começo e mais estreita conforme você lê; cresce se a página informada está velha */
   const spread=Math.min(.6,.12+.5/Math.sqrt(1+sw/25)+(estimada?.1:0));
   const d1=Math.max(1,Math.floor(dias*(1-spread))),d2=Math.max(dias,Math.ceil(dias*(1+spread)));
