@@ -213,6 +213,77 @@ body.prx-dragging,body.prx-dragging *{cursor:grabbing!important}
 .hm-months{display:flex;gap:3px;margin-bottom:4px;padding-left:0}
 .hm-month-lbl{font-size:9px;color:var(--text3);letter-spacing:.04em}
 
+/* ── PRÓXIMAS: calendário de projeção ── */
+.prx-modo{display:inline-flex;border:1px solid var(--border2);border-radius:8px;overflow:hidden;margin:10px 0 8px}
+.prx-modo button{font-family:inherit;font-size:12px;padding:5px 16px;border:0;background:var(--surface);color:var(--text2);cursor:pointer}
+.prx-modo button.on{background:var(--accent-bg);color:var(--accent);font-weight:600}
+.pj-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:2px 0 10px}
+.pj-h{font-family:'Lora',serif;font-size:17px;color:var(--text)}
+.pj-s{font-size:11.5px;color:var(--text3);margin-top:1px}
+.pj-anos{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.pj-anos button{width:28px;height:28px;border:1px solid var(--border2);background:var(--surface);border-radius:6px;cursor:pointer;color:var(--text2)}
+.pj-anos button:disabled{opacity:.3;cursor:default}
+.pj-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.pj-m{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:9px 10px;min-height:122px}
+.pj-m.passado{background:transparent}
+.pj-n{font-family:'Lora',serif;font-size:13px;color:var(--text);margin-bottom:6px}
+.pj-r{display:flex;flex-wrap:wrap;gap:8px}
+.pj-b{width:56px;text-align:center;cursor:pointer}
+.pj-c{width:56px;height:82px;border-radius:4px;object-fit:cover;display:block;box-shadow:var(--shadow)}
+.pj-ph{width:56px;height:82px;border-radius:4px;background:var(--surface2);display:flex;align-items:center;justify-content:center;text-align:center;padding:3px;box-sizing:border-box;font-family:'Lora',serif;font-size:8px;line-height:1.2;color:var(--text2);overflow:hidden;overflow-wrap:anywhere;hyphens:auto}
+.pj-b span{display:block;font-size:10px;line-height:1.3;color:var(--text3);margin-top:3px}
+.pj-b span.f{color:var(--accent);font-weight:600}
+.pj-fora{margin-top:14px}
+.pj-fora .pj-r{opacity:.65}
+.pj-nota{font-size:11px;color:var(--text3);margin-top:12px;line-height:1.5}
+/* ── ESTATÍSTICAS compactas ── */
+.stats-page{gap:10px!important}
+.st-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.st-h{font-family:'Lora',serif;font-size:19px;color:var(--text)}
+.st-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.st-kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:8px 11px;min-width:0}
+.st-kpi b{display:block;font-family:'Lora',serif;font-weight:500;font-size:20px;color:var(--text);white-space:nowrap}
+.st-kpi i{display:block;font-style:normal;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--text3)}
+.st-kpi span{display:block;font-size:11px;color:var(--text2);margin-top:2px}
+.st-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;min-width:0}
+.st-t{font-family:'Lora',serif;font-size:14px;color:var(--text);margin-bottom:8px}
+.st-2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px}
+.st-2i{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.st-cols{display:flex;align-items:flex-end;gap:5px;height:128px}
+.st-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.st-col em{font-style:normal;font-size:9.5px;color:var(--text2);margin-bottom:2px;white-space:nowrap}
+.st-col div{width:100%;max-width:34px;background:var(--accent);border-radius:3px 3px 0 0}
+.st-col small{font-size:10px;color:var(--text3);margin-top:3px;white-space:nowrap}
+.st-leg{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--text3);margin-bottom:8px}
+.st-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.st-cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:6px}
+.st-mes{border:1px solid var(--border);border-radius:8px;padding:6px}
+.st-mh{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--text);margin-bottom:3px}
+.st-mh span:last-child{font-weight:400;font-size:11px;color:var(--text3)}
+.st-dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}
+.st-w{font-size:8.5px;text-align:center;color:var(--text3)}
+.st-d{height:25px;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;color:var(--text2);font-size:9.5px}
+.st-d small{font-size:8.5px;font-weight:600;white-space:nowrap;letter-spacing:-.2px}
+.st-d.l1,.st-leg i.l1{background:#def0e5;color:#14452d}
+.st-d.l2,.st-leg i.l2{background:#a9d9bc;color:#10391f}
+.st-d.l3,.st-leg i.l3{background:#3f9c68;color:#fff}
+.st-d.l4,.st-leg i.l4{background:#14512f;color:#fff}
+.st-d.fut{opacity:.3}
+.st-tw{overflow-x:auto}
+.st-tab{width:100%;border-collapse:collapse;font-size:12px}
+.st-tab th{font-weight:500;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--text3);text-align:right;padding:4px 6px;border-bottom:1px solid var(--border2);white-space:nowrap}
+.st-tab td{padding:5px 6px;border-bottom:1px solid var(--border);text-align:right;color:var(--text);white-space:nowrap}
+.st-tab th:first-child,.st-tab td:first-child{text-align:left;padding-left:0;white-space:normal}
+.st-tab th[data-k]{cursor:pointer}
+.st-tab th.on{color:var(--accent)}
+.st-ul{list-style:none;margin:0;padding:0;font-size:12.5px;color:var(--text2);line-height:1.5}
+.st-ul li{padding:4px 0;border-bottom:1px solid var(--border)}
+.st-ul li:last-child{border-bottom:0}
+.st-ul b{color:var(--text);font-weight:600}
+@media(max-width:760px){.st-2{grid-template-columns:minmax(0,1fr)}.st-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.st-2i{grid-template-columns:minmax(0,1fr)}.st-cal,.pj-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.pj-m{min-height:0;padding:7px}.pj-r{gap:5px}.pj-b,.pj-c,.pj-ph{width:44px}.pj-c,.pj-ph{height:64px}.st-mes{padding:4px}.st-d{height:23px;font-size:8.5px}.st-d small{font-size:7.5px;letter-spacing:-.3px}.st-mh{font-size:11px}.st-mh span:last-child{font-size:10px}#st-livros th:nth-child(2),#st-livros td:nth-child(2),#st-livros th:nth-child(6),#st-livros td:nth-child(6){display:none}#st-livros th,#st-livros td{padding-left:3px;padding-right:3px}.st-cols{gap:3px}.st-col em{font-size:8.5px}.st-box{padding:10px}}
+@media(max-width:359px){.st-cal,.pj-g{grid-template-columns:minmax(0,1fr)}}
+
 /* PAINEL LATERAL */
 .resumo-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;backdrop-filter:blur(2px)}
 .resumo-overlay.open{display:block}
@@ -611,8 +682,12 @@ blockquote[data-pag]::after{content:"p. " attr(data-pag);display:block;text-alig
 <div class="page" id="page-proximas">
   <div class="prx-head"><div class="prx-titulo">Próximas leituras</div>
     <button class="btn btn-sm" onclick="openAddModal('quero ler')">+ Adicionar livro</button></div>
-  <div class="prx-resumo" id="prx-resumo"></div>
-  <div class="books-grid" id="prx-lista"></div>
+  <div class="prx-modo"><button id="prx-m-lista" class="on" onclick="prxModo('lista')">Lista</button><button id="prx-m-cal" onclick="prxModo('cal')">Calendário</button></div>
+  <div id="prx-v-lista">
+    <div class="prx-resumo" id="prx-resumo"></div>
+    <div class="books-grid" id="prx-lista"></div>
+  </div>
+  <div id="prx-v-cal" style="display:none"></div>
 </div>
 
 <!-- RETROSPECTIVA -->
@@ -962,26 +1037,65 @@ function ritmoMinPorPagina(excluirId){
   });
   return p>=100?m/p:null;
 }
-/* minutos lidos por dia (todos os livros), nas últimas 2 semanas, contando dias sem leitura */
-/* minutos lidos por dia (todos os livros). A janela começa no início deste livro (no máximo 14 dias
-   para trás), para que pausas antes dele — viagem, intervalo entre livros — não derrubem a média.
-   Se você ainda não leu hoje, a conta vai até ontem. */
-function minutosPorDia(b){
-  const hoje=new Date();hoje.setHours(0,0,0,0);
-  const dia=s=>{const d=parseDate(s.date);if(d)d.setHours(0,0,0,0);return d};
-  let ini=new Date(hoje);ini.setDate(ini.getDate()-13);
-  const ds=(b.sessions||[]).map(dia).filter(Boolean).sort((a,c)=>a-c);
-  if(ds.length&&ds[0]>ini)ini=ds[0];
-  const todas=[];books.forEach(x=>(x.sessions||[]).forEach(s=>{const d=dia(s);if(d)todas.push([d,+s.dur||0])}));
-  let fim=new Date(hoje);
-  if(!todas.some(([d,m])=>m>0&&+d===+hoje))fim.setDate(fim.getDate()-1);
-  if(fim<ini)fim=new Date(ini);
-  const dias=Math.round((fim-ini)/864e5)+1;
-  const rec=todas.reduce((a,[d,m])=>a+(d>=ini&&d<=fim?m:0),0);
-  return rec/dias;
+/* ── RITMOS ──
+   recente: últimas 2 semanas (a janela começa no início do livro atual, para que pausas antes dele não derrubem a média);
+   habitual: média desde a primeira leitura (no máximo 365 dias), contando dias sem ler.
+   O recesso não é parâmetro: não entra no ritmo habitual, e o ritmo dele só vale enquanto ele durar. */
+const RECESSOS=[["19/12/2026","03/01/2027"]];
+const HORIZONTE_RECENTE=14;
+function zeroHora(d){d=new Date(d);d.setHours(0,0,0,0);return d}
+function somaDias(d,n){const r=zeroHora(d);r.setDate(r.getDate()+n);return r}
+function difDias(a,b){return Math.round((zeroHora(a)-zeroHora(b))/864e5)}
+function recessoDe(d){d=zeroHora(d);return RECESSOS.find(([a,z])=>d>=parseDate(a)&&d<=parseDate(z))||null}
+function minutosPorData(ate){
+  const map={};
+  books.forEach(b=>(b.sessions||[]).forEach(s=>{const d=parseDate(s.date);if(d&&d<=ate){const k=+zeroHora(d);map[k]=(map[k]||0)+(+s.dur||0)}}));
+  return map;
+}
+function mediaDiaria(hoje){
+  hoje=zeroHora(hoje||new Date());
+  const map=minutosPorData(hoje);
+  const dias=Object.keys(map).map(Number).filter(k=>map[k]>0).sort((a,b)=>a-b);
+  if(!dias.length)return 0;
+  const fim=map[+hoje]>0?hoje:somaDias(hoje,-1);
+  let ini=new Date(dias[0]);
+  const lim=somaDias(fim,-364);if(ini<lim)ini=lim;
+  let t=0,n=0,tt=0,nt=0;
+  for(let d=ini;d<=fim;d=somaDias(d,1)){const m=map[+d]||0;tt+=m;nt++;if(!recessoDe(d)){t+=m;n++}}
+  /* só se ainda não houver leitura fora do recesso é que ele entra na conta */
+  return t>0?t/n:(nt?tt/nt:map[dias[0]]);
+}
+function ritmoRecente(b,hoje){
+  hoje=zeroHora(hoje||new Date());
+  const map=minutosPorData(hoje),agora=recessoDe(hoje);
+  let ini=somaDias(hoje,-13);
+  const ds=((b&&b.sessions)||[]).map(s=>parseDate(s.date)).filter(Boolean).sort((a,c)=>a-c);
+  if(ds.length&&zeroHora(ds[0])>ini)ini=zeroHora(ds[0]);
+  let fim=map[+hoje]>0?hoje:somaDias(hoje,-1);
+  if(fim<ini)fim=ini;
+  let t=0,n=0;
+  for(let d=ini;d<=fim;d=somaDias(d,1)){if(!agora&&recessoDe(d))continue;t+=map[+d]||0;n++}
+  return n?t/n:mediaDiaria(hoje);
+}
+/* ritmo esperado no dia hoje+k: o recente por até 2 semanas (ou até o fim do recesso), depois o habitual */
+function ritmoNoDia(recente,habitual,hoje){
+  const r=recessoDe(hoje);
+  const h=r?Math.min(HORIZONTE_RECENTE,difDias(parseDate(r[1]),hoje)):HORIZONTE_RECENTE;
+  return k=>(k<=h&&recente>0)?recente:habitual;
+}
+/* avança o cursor (em dias a partir de hoje, pode ser fracionado) até consumir os minutos que faltam */
+function consumir(cursor,falta,ritmo){
+  for(let i=0;falta>1e-9;i++){
+    const k=Math.floor(cursor+1e-9),p=ritmo(k);
+    if(!(p>0)||i>20000)return null;
+    const cabe=(k+1-cursor)*p;
+    if(falta<=cabe){cursor+=falta/p;falta=0}else{falta-=cabe;cursor=k+1}
+  }
+  return cursor;
 }
 const PREV_K=10, PREV_MEIA=80;
-function previsaoLivro(b){
+function previsaoLivro(b,hoje){
+  hoje=zeroHora(hoje||new Date());
   const f=faixaLeitura(b);
   const marcos=(b.marcos||[]).filter(m=>+m.pag>0).slice().sort((x,y)=>x.min-y.min||x.pag-y.pag);
   if(!f||!marcos.length) return {f,semMarco:true};
@@ -1005,13 +1119,17 @@ function previsaoLivro(b){
   const estimada=extra>=5&&pagAtual-ult.pag>=1;
   const pct=Math.max(0,Math.min(100,(pagAtual-f.ini)/f.n*100));
   const faltaMin=Math.max(0,(f.fim-pagAtual)*ritmo);
-  const porDia=minutosPorDia(b);
-  if(faltaMin<=0||porDia<=0) return {f,ult,pagAtual,estimada,pct,ritmo,faltaMin,fim:null};
-  const dias=Math.max(1,Math.round(faltaMin/porDia));
+  const porDia=ritmoRecente(b,hoje),habitual=mediaDiaria(hoje);
+  const porDiaF=ritmoNoDia(porDia,habitual,hoje);
+  /* quantos dias, a partir de amanhã, para ler "min" minutos */
+  const emDias=min=>{const c=consumir(1,min,porDiaF);return c==null?null:c-1};
+  const exato=faltaMin>0?emDias(faltaMin):null;
+  if(exato==null) return {f,ult,pagAtual,estimada,pct,ritmo,faltaMin,fim:null};
+  const dias=Math.max(1,Math.round(exato));
   /* faixa: larga no começo e mais estreita conforme você lê; cresce se a página informada está velha */
   const spread=Math.min(.6,.12+.5/Math.sqrt(1+sw/25)+(estimada?.1:0));
-  const d1=Math.max(1,Math.floor(dias*(1-spread))),d2=Math.max(dias,Math.ceil(dias*(1+spread)));
-  return {f,ult,pagAtual,estimada,pct,ritmo,faltaMin,porDia,dias,d1,d2};
+  const d1=Math.max(1,Math.floor(emDias(faltaMin*(1-spread)))),d2=Math.max(dias,Math.ceil(emDias(faltaMin*(1+spread))));
+  return {f,ult,pagAtual,estimada,pct,ritmo,faltaMin,porDia,habitual,dias,d1,d2};
 }
 function dataEmDias(n,longo){
   const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);
@@ -1260,7 +1378,106 @@ function renderProximas(){
   document.getElementById("prx-lista").innerHTML=L.length?linhas
     :`<div class="prx-vazio">Nenhum livro na fila. Cadastre livros que você tem e ainda não leu com o status “Quero ler”.</div>`;
   filaDragInit();
+  if(_prxModo==="cal")renderCalendarioProj();
 }
+/* ── PROJEÇÃO DE LEITURA (calendário) ──
+   Uma regra só: ordem da fila + ritmos (ver RITMOS). O livro em andamento tem a mesma data
+   mostrada na aba "Em andamento"; os próximos usam os minutos por página dos livros concluídos. */
+const RITMO_PAG_PADRAO=3;
+function projetar(hoje){
+  hoje=zeroHora(hoje||new Date());
+  const media=mediaDiaria(hoje),mpp=ritmoMinPorPagina()||RITMO_PAG_PADRAO;
+  const fila=[...books.filter(b=>b.status==="lendo"),...filaOrdenada()];
+  const itens=[],semPag=[];
+  const leuHoje=(minutosPorData(hoje)[+hoje]||0)>0;
+  /* "cursor": quantos dias a partir de hoje já estão ocupados (fração = parte do dia) */
+  let cursor=leuHoje?1:0;
+  const atual=fila.find(b=>b.status==="lendo");
+  const porDiaF=ritmoNoDia(ritmoRecente(atual,hoje),media,hoje);
+  fila.forEach(b=>{
+    const f=faixaLeitura(b);
+    let falta=null,pv=null;
+    if(f){
+      if(b.status==="lendo"){
+        pv=previsaoLivro(b,hoje);
+        if(pv.faltaMin!=null&&!pv.semMarco&&!pv.semRitmo)falta=pv.faltaMin;
+        else falta=Math.max(0,f.n*mpp-bookMins(b));
+      }else falta=f.n*mpp;
+    }
+    if(falta==null){semPag.push(b);return}
+    const it={b,falta,ini:null,fim:null};
+    if(b.status==="lendo"){
+      const s=(b.sessions||[]).map(x=>parseDate(x.date)).filter(Boolean).sort((a,c)=>a-c);
+      it.ini=s.length?zeroHora(s[0]):hoje;
+    }
+    /* só o primeiro da fila usa a data da aba Em andamento */
+    if(!itens.length&&pv&&pv.dias){
+      it.fim=somaDias(hoje,pv.dias);it.ini=it.ini||hoje;cursor=pv.dias+1;
+    }else if(media>0){
+      if(!it.ini)it.ini=somaDias(hoje,Math.floor(cursor+1e-9));
+      const c=consumir(cursor,falta,porDiaF);
+      if(c!=null){cursor=c;it.fim=somaDias(hoje,Math.max(0,Math.ceil(cursor-1e-9)-1))}
+    }
+    itens.push(it);
+  });
+  return {hoje,media,mpp,itens,semPag};
+}
+function concluidosEm(ano){
+  return books.filter(b=>b.status==="concluído"&&anoConclusao(b)===ano).map(b=>{
+    const k=chaveConclusao(b),d=k.startsWith("0000")?null:new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10));
+    const s=(b.sessions||[]).map(x=>parseDate(x.date)).filter(Boolean).sort((a,c)=>a-c);
+    return {b,fim:d,ini:s.length?zeroHora(s[0]):d};
+  }).filter(x=>x.fim&&x.fim.getFullYear()===ano);
+}
+var _pjAno=null,_prxModo="lista";
+function prxModo(m){
+  _prxModo=m;
+  document.getElementById("prx-m-lista").classList.toggle("on",m==="lista");
+  document.getElementById("prx-m-cal").classList.toggle("on",m==="cal");
+  document.getElementById("prx-v-lista").style.display=m==="lista"?"":"none";
+  document.getElementById("prx-v-cal").style.display=m==="cal"?"":"none";
+  if(m==="cal")renderCalendarioProj();
+}
+function pjAnoMudar(d){_pjAno+=d;renderCalendarioProj()}
+function pjCapa(b,txt,cls){
+  const c=cov(b),t=escHtml(b.title);
+  return `<div class="pj-b" title="${t}" onclick="openPanel(${b.id},'info')">${c?`<img class="pj-c" src="${c}" alt="${t}">`:`<div class="pj-ph">${t}</div>`}${txt?`<span class="${cls||""}">${txt}</span>`:""}</div>`;
+}
+function renderCalendarioProj(){
+  const el=document.getElementById("prx-v-cal");if(!el)return;
+  const P=projetar(),hoje=P.hoje,atual=hoje.getFullYear();
+  const comData=P.itens.filter(i=>i.fim);
+  const ultimo=Math.max(atual+1,...comData.map(i=>i.fim.getFullYear()));
+  if(_pjAno==null)_pjAno=hoje.getMonth()===11?atual+1:atual;
+  _pjAno=Math.min(Math.max(_pjAno,atual),ultimo);
+  const ano=_pjAno,feitos=concluidosEm(ano);
+  const previstos=comData.filter(i=>i.fim.getFullYear()===ano);
+  const total=feitos.length+previstos.length;
+  const MN=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  let meses="";
+  for(let m=0;m<12;m++){
+    const a=new Date(ano,m,1),z=new Date(ano,m+1,0),passado=z<hoje;
+    let r="";
+    feitos.filter(x=>x.fim>=a&&x.fim<=z).sort((x,y)=>x.fim-y.fim).forEach(x=>r+=pjCapa(x.b,"✓ lido dia "+x.fim.getDate(),"f"));
+    comData.filter(i=>i.ini<=z&&i.fim>=a&&!passado).forEach(i=>{
+      let t="lendo",c="";
+      if(i.fim<=z){t="termina dia "+i.fim.getDate();c="f"}
+      else if(i.ini>=a)t=i.b.status==="lendo"?"lendo":"começa dia "+i.ini.getDate();
+      r+=pjCapa(i.b,t,c);
+    });
+    meses+=`<div class="pj-m${passado?" passado":""}"><div class="pj-n">${MN[m]}</div><div class="pj-r">${r}</div></div>`;
+  }
+  const fora=P.itens.filter(i=>!i.fim||i.fim.getFullYear()>ano);
+  const jaL=feitos.length?` (${feitos.length} já ${feitos.length===1?"concluído":"concluídos"})`:"";
+  el.innerHTML=`<div class="pj-top"><div><div class="pj-h">${P.media>0?`${ano<atual?"Você terminou":"Você termina"} ${total} ${total===1?"livro":"livros"} em ${ano}${jaL}`:"Registre algumas leituras para ver a projeção"}</div>
+      <div class="pj-s">${P.media>0?`No seu ritmo habitual de ${fmtDur(Math.round(P.media))} por dia${recessoDe(hoje)?" · o ritmo do recesso vale só enquanto ele durar":""} · atualiza sozinho`:""}</div></div>
+      <div class="pj-anos"><button onclick="pjAnoMudar(-1)" ${ano<=atual?"disabled":""} aria-label="Ano anterior">‹</button>${ano}<button onclick="pjAnoMudar(1)" ${ano>=ultimo?"disabled":""} aria-label="Próximo ano">›</button></div></div>
+    <div class="pj-g">${meses}</div>
+    ${fora.length?`<div class="pj-fora"><div class="pj-n">Ficam para depois de ${ano}</div><div class="pj-r">${fora.map(i=>pjCapa(i.b,i.fim?i.fim.toLocaleDateString("pt-BR",{month:"short",year:"2-digit"}).replace(".",""):"","")).join("")}</div></div>`:""}
+    ${P.semPag.length?`<div class="pj-nota">Sem número de páginas, ficam fora da conta: ${P.semPag.map(b=>escHtml(b.title)).join(", ")}.</div>`:""}
+    <div class="pj-nota">A ordem é a da aba Lista (arraste as capas lá). Nas próximas 2 semanas vale seu ritmo recente; depois, o habitual (o recesso não entra nele). Os próximos livros contam ${P.mpp.toFixed(1).replace(".",",")} min por página.</div>`;
+}
+
 /* arrastar e soltar para ordenar a fila (mouse no computador; segurar e arrastar no celular) */
 var _drag=null,_dragFimEm=0;
 function filaDragInit(){
@@ -1448,169 +1665,150 @@ function parseDate(str){
   return new Date(+y,+m-1,+d);
 }
 
+var _stAno=null,_stOrd={k:"fim",d:-1};
+function stAnoMudar(v){_stAno=v;renderStats()}
+function stOrdenar(k){_stOrd={k,d:_stOrd.k===k?-_stOrd.d:(k==="t"||k==="g"?1:-1)};renderStats()}
+/* maior sequência de dias seguidos com leitura e sequência atual (vale se leu hoje ou ontem) */
+function sequencias(datas,hoje){
+  const D=[...new Set(datas.map(d=>+zeroHora(d)))].sort((a,b)=>a-b);
+  let max=0,n=0,ant=null;
+  D.forEach(d=>{n=(ant!=null&&difDias(d,ant)===1)?n+1:1;if(n>max)max=n;ant=d});
+  const atual=ant!=null&&difDias(hoje,ant)<=1?n:0;
+  return {max,atual};
+}
 function renderStats(){
   const pg=document.getElementById("stats-page");
+  const hoje=zeroHora(new Date()),anoHoje=hoje.getFullYear();
+  const dec=(n,c)=>n.toFixed(c==null?1:c).replace(".",",");
+  const mil=n=>Math.round(n).toLocaleString("pt-BR");
+  const horas=m=>m>=600?mil(m/60)+"h":fmtDur(Math.round(m));
+  const MC=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  const MN=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 
-  // coleta todas as sessões
-  const allSess=[];
-  books.forEach(b=>b.sessions.forEach(s=>allSess.push({...s,bookId:b.id,bookTitle:b.title,bookGenre:b.genre||"Outro"})));
+  const todas=[];
+  books.forEach(b=>(b.sessions||[]).forEach(s=>{const d=parseDate(s.date);if(d&&!isNaN(d))todas.push({d:zeroHora(d),dur:+s.dur||0,b})}));
+  const anos=[...new Set([anoHoje,...todas.map(s=>s.d.getFullYear())])].sort((a,b)=>b-a);
+  if(_stAno==null||(_stAno!=="tudo"&&!anos.includes(_stAno)))_stAno=anoHoje;
+  const ano=_stAno,noAno=d=>ano==="tudo"||d.getFullYear()===ano;
+  const S=todas.filter(s=>noAno(s.d)&&s.dur>0);
 
-  const totalMins=allSess.reduce((a,s)=>a+s.dur,0);
-  const donebooks=books.filter(b=>b.status==="concluído");
-
-  // dias únicos com leitura
-  const daySet=new Set(allSess.map(s=>s.date));
-  const diasLidos=daySet.size;
-
-  // média por dia (apenas dias com leitura)
-  const avgPerDay=diasLidos>0?Math.round(totalMins/diasLidos):0;
-
-  // semana atual (últimos 7 dias)
-  const now=new Date();
-  const weekMins=allSess.filter(s=>{
-    const d=parseDate(s.date);
-    return d&&(now-d)<=7*24*60*60*1000;
-  }).reduce((a,s)=>a+s.dur,0);
-
-  // mês atual
-  const monthMins=allSess.filter(s=>{
-    const d=parseDate(s.date);
-    return d&&d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
-  }).reduce((a,s)=>a+s.dur,0);
-
-  // nota média
-  const rated=books.filter(b=>b.nota!=null&&b.nota!=="");
-  const notaMedia=rated.length?(rated.reduce((a,b)=>a+Number(b.nota),0)/rated.length).toFixed(1):"—";
-
-  // livro mais lido
-  const maxBook=books.reduce((a,b)=>bookMins(b)>bookMins(a)?b:a,{title:"—",sessions:[]});
-
-  /* ── KPIs ── */
-  const anoAtual=now.getFullYear();
-  let html=`<div class="card retro-cta" style="padding:16px 20px">
-    <div><div style="font-family:'Lora',serif;font-size:16px;color:var(--text)">Retrospectiva ${anoAtual}</div><div style="font-size:12px;color:var(--text3)">Seu ano de leitura em uma página — dá para salvar como imagem.</div></div>
-    <button class="btn btn-sm" onclick="retroAbrir()">Ver retrospectiva →</button>
-  </div>
-  <div class="kpi-row">
-    <div class="kpi"><div class="kpi-val">${fmtDur(totalMins)}</div><div class="kpi-lbl">Total lido</div><div class="kpi-sub">${diasLidos} dias com leitura</div></div>
-    <div class="kpi"><div class="kpi-val">${fmtDur(weekMins)}</div><div class="kpi-lbl">Últimos 7 dias</div><div class="kpi-sub">${fmtDur(monthMins)} este mês</div></div>
-    <div class="kpi"><div class="kpi-val">${fmtDur(avgPerDay)}</div><div class="kpi-lbl">Média por dia lido</div><div class="kpi-sub">Nos dias em que leu</div></div>
-    <div class="kpi"><div class="kpi-val">${donebooks.length}</div><div class="kpi-lbl">Livros concluídos</div><div class="kpi-sub">Nota média: ${notaMedia}</div></div>
-  </div>`;
-
-  /* ── CALENDÁRIO MENSAL ── */
-  const MNAMES_CAL=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-  const DNAMES=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
-  const calYear = now.getFullYear();
-
-  // build dateMap
-  const calDateMap={};
-  allSess.forEach(s=>{calDateMap[s.date]=(calDateMap[s.date]||0)+s.dur;});
-
-  let calHtml='';
-  for(let mo=0;mo<12;mo++){
-    const firstDay=new Date(calYear,mo,1);
-    const lastDay=new Date(calYear,mo+1,0);
-    const startDow=firstDay.getDay(); // 0=Sun
-    const totalDays=lastDay.getDate();
-    const monthTotal=Object.entries(calDateMap).filter(([k])=>{
-      const[d,m,y]=k.split('/');return +m-1===mo&&+y===calYear;
-    }).reduce((a,[,v])=>a+v,0);
-
-    let cells='';
-    // empty cells before first day
-    for(let i=0;i<startDow;i++) cells+=`<div></div>`;
-    // day cells
-    for(let d=1;d<=totalDays;d++){
-      const key=String(d).padStart(2,'0')+'/'+String(mo+1).padStart(2,'0')+'/'+calYear;
-      const mins=calDateMap[key]||0;
-      const dt=new Date(calYear,mo,d);
-      const future=dt>now;
-      let bg='transparent',txtColor='var(--text2)',fw='400';
-      if(!future && mins>0){
-        if(mins<30){bg='#c6e6d4';txtColor='#1e6641';}
-        else if(mins<60){bg='#7fc9a0';txtColor='#fff';}
-        else if(mins<120){bg='#3a9e6a';txtColor='#fff';}
-        else{bg='#1e6641';txtColor='#fff';fw='600';}
-      }
-      const tooltip=mins>0?fmtDur(mins):'';
-      cells+=`<div style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:6px;background:${bg};opacity:${future?0.2:1};transition:transform .18s,box-shadow .18s,z-index 0s;position:relative;z-index:1;cursor:default" ${!future?`onmouseenter="this.style.transform='scale(1.45)';this.style.zIndex=10;this.style.boxShadow='0 4px 14px rgba(0,0,0,.22)'" onmouseleave="this.style.transform='';this.style.zIndex=1;this.style.boxShadow=''"`:''}>
-          <span style="font-size:11px;font-weight:${fw};color:${txtColor};line-height:1">${d}</span>
-          ${mins>0?`<span style="font-size:8px;color:${txtColor};opacity:.85;line-height:1;margin-top:1px">${fmtDur(mins)}</span>`:''}
-        </div>`;
-    }
-
-    calHtml+=`<div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;break-inside:avoid">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
-        <span style="font-family:'Lora',serif;font-size:14px;color:var(--text)">${MNAMES_CAL[mo]}</span>
-        ${monthTotal>0?`<span style="font-size:11px;color:var(--accent);font-weight:500">${fmtDur(monthTotal)}</span>`:'<span style="font-size:11px;color:var(--text3)">—</span>'}
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:6px">
-        ${DNAMES.map(d=>`<div style="text-align:center;font-size:9px;color:var(--text3);font-weight:500;padding:2px 0">${d}</div>`).join('')}
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px">${cells}</div>
-    </div>`;
+  const porDia={};S.forEach(s=>porDia[+s.d]=(porDia[+s.d]||0)+s.dur);
+  const dias=Object.keys(porDia).map(Number).sort((a,b)=>a-b);
+  const total=S.reduce((a,s)=>a+s.dur,0),nDias=dias.length;
+  /* dias de calendário do período (da primeira leitura até hoje ou fim do ano) */
+  const primeira=todas.filter(s=>s.dur>0).reduce((a,s)=>a==null||s.d<a?s.d:a,null);
+  let periodo=0;
+  if(primeira){
+    const ini=ano==="tudo"?primeira:new Date(Math.max(+primeira,+new Date(ano,0,1)));
+    const fim=ano==="tudo"||ano===anoHoje?hoje:new Date(ano,11,31);
+    periodo=Math.max(0,difDias(fim,ini)+1);
   }
+  const seq=sequencias(dias.map(d=>new Date(d)),hoje);
 
-  html+=`<div class="card">
-    <div class="stat-section-title">Calendário de leitura — ${calYear}</div>
-    <div style="display:flex;align-items:center;gap:6px;margin-bottom:14px;flex-wrap:wrap">
-      <div style="width:12px;height:12px;border-radius:3px;background:var(--surface2);border:1px solid var(--border)"></div><span style="font-size:11px;color:var(--text3)">Sem leitura</span>
-      <div style="width:12px;height:12px;border-radius:3px;background:#c6e6d4"></div><span style="font-size:11px;color:var(--text3)">&lt;30m</span>
-      <div style="width:12px;height:12px;border-radius:3px;background:#7fc9a0"></div><span style="font-size:11px;color:var(--text3)">30–59m</span>
-      <div style="width:12px;height:12px;border-radius:3px;background:#3a9e6a"></div><span style="font-size:11px;color:var(--text3)">1–2h</span>
-      <div style="width:12px;height:12px;border-radius:3px;background:#1e6641"></div><span style="font-size:11px;color:var(--text3)">&gt;2h</span>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px">${calHtml}</div>
+  const concl=books.filter(b=>b.status==="concluído"&&(ano==="tudo"||anoConclusao(b)===ano));
+  const linhas=concl.map(b=>{
+    const f=faixaLeitura(b),pags=f?f.n+1:(+b.pages||0),min=bookMins(b);
+    const nota=b.nota!=null&&b.nota!==""?Number(b.nota):null;
+    return {b,t:b.title,g:b.genre||"Outro",pags,min,mpp:pags&&min?min/(f?f.n:pags):null,sess:(b.sessions||[]).length,nota,fim:chaveConclusao(b)};
+  });
+  const pagsConcl=linhas.reduce((a,l)=>a+l.pags,0);
+  const comRitmo=linhas.filter(l=>l.mpp);
+  const ritmo=comRitmo.length?comRitmo.reduce((a,l)=>a+l.min,0)/comRitmo.reduce((a,l)=>a+l.min/l.mpp,0):null;
+  const comNota=linhas.filter(l=>l.nota!=null);
+  const media=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+  const notaM=media(comNota.map(l=>l.nota));
+  const melhor=comNota.slice().sort((a,b)=>b.nota-a.nota)[0];
+  const lim7=somaDias(hoje,-6);
+  const sete=todas.filter(s=>s.d>=lim7&&s.d<=hoje).reduce((a,s)=>a+s.dur,0);
+
+  const kpi=(v,l,c)=>`<div class="st-kpi"><i>${l}</i><b>${v}</b><span>${c}</span></div>`;
+  let html=`<div class="st-top"><div class="st-h">Estatísticas</div><div style="display:flex;gap:6px">
+      <select class="fsel" id="st-ano" aria-label="Período" onchange="stAnoMudar(this.value==='tudo'?'tudo':+this.value)">${anos.map(a=>`<option value="${a}" ${a===ano?"selected":""}>${a}</option>`).join("")}<option value="tudo" ${ano==="tudo"?"selected":""}>Tudo</option></select>
+      <button class="btn btn-sm" onclick="retroAbrir()">Retrospectiva</button></div></div>
+  <div class="st-k">
+    ${kpi(horas(total),"Horas lidas",`${fmtDur(sete)} nos últimos 7 dias`)}
+    ${kpi(concl.length,"Livros concluídos",ano==="tudo"?"em todo o período":`em ${ano}`)}
+    ${kpi(pagsConcl?mil(pagsConcl):"—","Páginas lidas","nos livros concluídos")}
+    ${kpi(nDias,"Dias com leitura",periodo?`${Math.round(nDias/periodo*100)}% de ${periodo} dias`:"—")}
+    ${kpi(nDias?fmtDur(Math.round(total/nDias)):"—","Média por dia lido",periodo?`${fmtDur(Math.round(total/periodo))} contando dias sem ler`:"—")}
+    ${kpi(ritmo?dec(ritmo):"—","Min por página",ritmo?`${Math.round(60/ritmo)} páginas por hora`:"conclua um livro")}
+    ${kpi(seq.max?seq.max+" dias":"—","Maior sequência",ano==="tudo"||ano===anoHoje?`atual: ${seq.atual} ${seq.atual===1?"dia":"dias"}`:"dias seguidos")}
+    ${kpi(notaM!=null?dec(notaM):"—","Nota média",melhor?`melhor: ${escHtml(melhor.t)}`:"sem notas")}
   </div>`;
 
-  /* ── GRÁFICOS ── */
-  // horas por livro
-  const booksSorted=books.filter(b=>bookMins(b)>0).sort((a,b)=>bookMins(b)-bookMins(a));
-  const maxBM=booksSorted.length?bookMins(booksSorted[0]):1;
-  const barsLivros=booksSorted.map(b=>`
-    <div class="bar-row">
-      <div class="bar-label" title="${b.title}">${b.title}</div>
-      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(bookMins(b)/maxBM*100)}%"></div></div>
-      <div class="bar-val">${fmtDur(bookMins(b))}</div>
-    </div>`).join("") || '<div class="hist-empty">Sem dados ainda</div>';
+  /* colunas */
+  const colunas=(vals,rot,fmt,dica)=>{const max=Math.max(1,...vals);return `<div class="st-cols">${vals.map((v,i)=>`<div class="st-col" title="${rot[i]}: ${dica?dica(v,i):fmt(v)}"><em>${v?fmt(v):""}</em><div style="height:${v?Math.max(2,Math.round(v/max*92)):0}px"></div><small>${rot[i]}</small></div>`).join("")}</div>`};
+  const hCurta=m=>m>=60?Math.round(m/60)+"h":m+"m";
+  let mRot,mVal;
+  if(ano==="tudo"){
+    const ch={};S.forEach(s=>{const k=s.d.getFullYear()*12+s.d.getMonth();ch[k]=(ch[k]||0)+s.dur});
+    const fimK=anoHoje*12+hoje.getMonth();
+    const ks=[];for(let k=fimK-11;k<=fimK;k++)ks.push(k);
+    mRot=ks.map(k=>MC[k%12]);mVal=ks.map(k=>ch[k]||0);
+  }else{mRot=MC;mVal=MC.map((_,m)=>S.filter(s=>s.d.getMonth()===m).reduce((a,s)=>a+s.dur,0))}
+  const DS=["dom","seg","ter","qua","qui","sex","sáb"];
+  const semana=DS.map((_,i)=>{const v=dias.filter(d=>new Date(d).getDay()===i).map(d=>porDia[d]);return v.length?Math.round(media(v)):0});
+  const curta=m=>m>=60?Math.floor(m/60)+"h"+(m%60?String(m%60).padStart(2,"0"):""):m+"m";
+  html+=`<div class="st-2">
+    <div class="st-box"><div class="st-t">Horas por mês${ano==="tudo"?" (últimos 12)":""}</div>${colunas(mVal,mRot,hCurta,v=>fmtDur(v))}</div>
+    <div class="st-box"><div class="st-t">Média por dia da semana</div>${colunas(semana,DS,curta,v=>fmtDur(v))}</div></div>`;
 
-  // horas por gênero
-  const genreMap={};
-  books.forEach(b=>{const g=b.genre||"Outro";genreMap[g]=(genreMap[g]||0)+bookMins(b);});
-  const genreArr=Object.entries(genreMap).sort((a,b)=>b[1]-a[1]);
-  const maxG=genreArr.length?genreArr[0][1]:1;
-  const barsGenre=genreArr.map(([g,m])=>`
-    <div class="bar-row">
-      <div class="bar-label">${g}</div>
-      <div class="bar-track"><div class="bar-fill amber" style="width:${Math.round(m/maxG*100)}%"></div></div>
-      <div class="bar-val">${fmtDur(m)}</div>
-    </div>`).join("") || '<div class="hist-empty">Sem dados ainda</div>';
+  /* calendário com horas */
+  const anoCal=ano==="tudo"?anoHoje:ano;
+  const mapa={};todas.filter(s=>s.d.getFullYear()===anoCal).forEach(s=>mapa[+s.d]=(mapa[+s.d]||0)+s.dur);
+  let cal="";
+  for(let mo=0;mo<12;mo++){
+    const ini=new Date(anoCal,mo,1).getDay(),n=new Date(anoCal,mo+1,0).getDate();
+    let cel=["D","S","T","Q","Q","S","S"].map(x=>`<div class="st-w">${x}</div>`).join("")+"<div></div>".repeat(ini),tm=0;
+    for(let d=1;d<=n;d++){
+      const dt=new Date(anoCal,mo,d),m=mapa[+dt]||0;tm+=m;
+      const c=!m?"":m<45?"l1":m<90?"l2":m<=180?"l3":"l4";
+      cel+=`<div class="st-d ${c}${dt>hoje?" fut":""}" title="${String(d).padStart(2,"0")}/${String(mo+1).padStart(2,"0")}: ${m?fmtDur(m):"sem leitura"}">${d}${m?`<small>${curta(m)}</small>`:""}</div>`;
+    }
+    cal+=`<div class="st-mes"><div class="st-mh"><span>${MN[mo]}</span><span>${tm?fmtDur(tm):"—"}</span></div><div class="st-dias">${cel}</div></div>`;
+  }
+  html+=`<div class="st-box"><div class="st-t" style="margin-bottom:4px">Calendário de leitura — ${anoCal}</div>
+    <div class="st-leg"><span><i class="l1"></i>menos de 45min</span><span><i class="l2"></i>45min a 1h30</span><span><i class="l3"></i>1h30 a 3h</span><span><i class="l4"></i>mais de 3h</span></div>
+    <div class="st-cal">${cal}</div></div>`;
 
-  // média semanal por mês (últimos 6 meses)
-  const monthlyData={};
-  allSess.forEach(s=>{
-    const d=parseDate(s.date);if(!d)return;
-    const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
-    monthlyData[key]=(monthlyData[key]||0)+s.dur;
-  });
-  const monthKeys=Object.keys(monthlyData).sort().slice(-6);
-  const maxM=monthKeys.length?Math.max(...monthKeys.map(k=>monthlyData[k])):1;
-  const MNAMES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
-  const barsMonth=monthKeys.map(k=>{
-    const [y,m]=k.split("-");const label=MNAMES[+m-1]+" "+y.slice(2);
-    return `<div class="bar-row">
-      <div class="bar-label">${label}</div>
-      <div class="bar-track"><div class="bar-fill blue" style="width:${Math.round(monthlyData[k]/maxM*100)}%"></div></div>
-      <div class="bar-val">${fmtDur(monthlyData[k])}</div>
-    </div>`;
-  }).join("") || '<div class="hist-empty">Sem dados ainda</div>';
+  /* tabela de concluídos */
+  const k=_stOrd.k,dir=_stOrd.d;
+  const ord=linhas.slice().sort((a,b)=>{const x=a[k],y=b[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y,"pt-BR"):x-y)*dir});
+  const th=(key,r)=>`<th data-k="${key}" class="${k===key?"on":""}" onclick="stOrdenar('${key}')">${r}${k===key?(dir>0?" ↑":" ↓"):""}</th>`;
+  html+=`<div class="st-box"><div class="st-t">Livros concluídos</div>${ord.length?`<div class="st-tw"><table class="st-tab" id="st-livros"><thead><tr>${th("t","Livro")}${th("g","Gênero")}${th("pags","Págs")}${th("min","Horas")}${th("mpp","Min/pág")}${th("sess","Sessões")}${th("nota","Nota")}</tr></thead><tbody>${ord.map(l=>`<tr><td>${escHtml(l.t)}</td><td>${escHtml(l.g)}</td><td>${l.pags?mil(l.pags):"—"}</td><td>${l.min?fmtDur(l.min):"—"}</td><td>${l.mpp?dec(l.mpp):"—"}</td><td>${l.sess}</td><td>${l.nota!=null?dec(l.nota):"—"}</td></tr>`).join("")}</tbody></table></div>`:'<div class="hist-empty">Nenhum livro concluído no período</div>'}</div>`;
 
-  html+=`<div class="two-col">
-    <div class="card"><div class="stat-section-title">Horas por livro</div><div class="bar-chart">${barsLivros}</div></div>
-    <div class="card"><div class="stat-section-title">Horas por gênero</div><div class="bar-chart">${barsGenre}</div></div>
-  </div>
-  <div class="card"><div class="stat-section-title">Horas por mês</div><div class="bar-chart">${barsMonth}</div></div>`;
+  /* gêneros e autores */
+  const grupo=(chave,titulo,col)=>{
+    const M={};
+    linhas.forEach(l=>{const n=chave(l.b)||"—";const g=M[n]||(M[n]={n,q:0,min:0,pm:0,pg:0,notas:[]});g.q++;if(l.mpp){g.pm+=l.min;g.pg+=l.min/l.mpp}if(l.nota!=null)g.notas.push(l.nota)});
+    S.forEach(s=>{const n=chave(s.b)||"—";const g=M[n]||(M[n]={n,q:0,min:0,pm:0,pg:0,notas:[]});g.min+=s.dur});
+    const L=Object.values(M).sort((a,b)=>b.min-a.min||b.q-a.q);
+    return `<div class="st-box"><div class="st-t">${titulo}</div><div class="st-tw"><table class="st-tab"><thead><tr><th>${col}</th><th>Concl.</th><th>Horas</th><th>Min/pág</th><th>Nota</th></tr></thead><tbody>${L.map(g=>`<tr><td>${escHtml(g.n)}</td><td>${g.q}</td><td>${g.min?horas(g.min):"—"}</td><td>${g.pg?dec(g.pm/g.pg):"—"}</td><td>${g.notas.length?dec(media(g.notas)):"—"}</td></tr>`).join("")}</tbody></table></div></div>`;
+  };
+  html+=`<div class="st-2i">${grupo(b=>b.genre||"Outro","Gêneros","Gênero")}${grupo(b=>b.author,"Autores","Autor")}</div>`;
+
+  /* sessões, observações e projeção */
+  const faixas=[0,0,0,0,0];S.forEach(s=>faixas[s.dur<30?0:s.dur<60?1:s.dur<90?2:s.dur<=120?3:4]++);
+  const obs=[];
+  const fds=dias.filter(d=>[0,6].includes(new Date(d).getDay())).map(d=>porDia[d]),sem=dias.filter(d=>![0,6].includes(new Date(d).getDay())).map(d=>porDia[d]);
+  if(fds.length>=5&&sem.length>=5){const r=media(fds)/media(sem)-1;if(Math.abs(r)>=.1)obs.push(`Nos fins de semana você lê <b>${Math.round(Math.abs(r)*100)}% ${r>0?"mais":"menos"}</b> por dia lido do que de segunda a sexta.`)}
+  const gn={};comRitmo.forEach(l=>{const g=gn[l.g]||(gn[l.g]={m:0,p:0,q:0});g.m+=l.min;g.p+=l.min/l.mpp;g.q++});
+  const gr=Object.entries(gn).filter(([,g])=>g.q>=2).map(([n,g])=>[n,g.m/g.p]).sort((a,b)=>a[1]-b[1]);
+  if(gr.length>=2){const r=gr[gr.length-1][1]/gr[0][1]-1;if(r>=.1)obs.push(`Você lê <b>${escHtml(gr[0][0])}</b> mais rápido que <b>${escHtml(gr[gr.length-1][0])}</b>: ${dec(gr[0][1])} contra ${dec(gr[gr.length-1][1])} minutos por página.`)}
+  if(dias.length){const im=mVal.indexOf(Math.max(...mVal));if(mVal[im])obs.push(`Seu melhor mês foi <b>${MN[MC.indexOf(mRot[im])].toLowerCase()}</b>, com ${fmtDur(mVal[im])}.`);
+    const md=dias.reduce((a,d)=>porDia[d]>porDia[a]?d:a,dias[0]);obs.push(`Recorde em um dia: <b>${fmtDur(porDia[md])}</b>, em ${new Date(md).toLocaleDateString("pt-BR")}.`)}
+  const P=projetar(),lendo=P.itens.find(i=>i.b.status==="lendo"),ult=P.itens.filter(i=>i.fim).pop();
+  const fdata=d=>d.toLocaleDateString("pt-BR",{day:"numeric",month:"short",year:"numeric"}).replace(/\./g,"");
+  const proj=[];
+  if(lendo&&lendo.fim)proj.push(`Lendo agora: <b>${escHtml(lendo.b.title)}</b>, término previsto em ${fdata(lendo.fim)}.`);
+  const naFila=P.itens.filter(i=>i.b.status==="quero ler");
+  if(naFila.length)proj.push(`Fila: <b>${naFila.length} ${naFila.length===1?"livro":"livros"}</b>, cerca de ${mil(naFila.reduce((a,i)=>a+i.falta,0)/60)}h de leitura${ult&&ult.fim?`; termina em ${fdata(ult.fim)}`:""}.`);
+  const prox=hoje.getMonth()===11?anoHoje+1:anoHoje;
+  if(P.media>0){const n=concluidosEm(prox).length+P.itens.filter(i=>i.fim&&i.fim.getFullYear()===prox).length;proj.push(`No ritmo atual, você termina <b>${n} ${n===1?"livro":"livros"} em ${prox}</b>. <a href="#" style="color:var(--accent)" onclick="goTo('proximas');prxModo('cal');return false">Ver calendário</a>`)}
+  html+=`<div class="st-2i">
+    <div class="st-box"><div class="st-t">Duração das sessões</div>${colunas(faixas,["<30m","30–60","60–90","1h30–2h","+2h"],v=>v,v=>v+" sessões")}</div>
+    <div class="st-box"><div class="st-t">Observações</div><ul class="st-ul">${obs.length?obs.map(o=>`<li>${o}</li>`).join(""):"<li>Registre mais leituras para ver observações.</li>"}</ul></div></div>
+  <div class="st-box"><div class="st-t">Projeção</div><ul class="st-ul">${proj.length?proj.map(o=>`<li>${o}</li>`).join(""):"<li>Sem dados para projetar.</li>"}</ul></div>`;
 
   html+=cardEspacoNuvem();
   html+=`<div class="card" style="border:1px solid var(--border2)">
@@ -2579,7 +2777,7 @@ function goTo(name){
   document.querySelectorAll(".tab")[idx].classList.add("active");
   if(name==="andamento"){renderAndamento();renderHistory()}
   if(name==="estatisticas")renderStats();
-  if(name==="proximas")renderProximas();
+  if(name==="proximas"){prxModo("lista");renderProximas();}
   window.scrollTo(0,0);
 }
 
