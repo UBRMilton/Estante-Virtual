@@ -217,6 +217,47 @@ body.prx-dragging,body.prx-dragging *{cursor:grabbing!important}
 .prx-modo{display:inline-flex;border:1px solid var(--border2);border-radius:8px;overflow:hidden;margin:10px 0 8px}
 .prx-modo button{font-family:inherit;font-size:12px;padding:5px 16px;border:0;background:var(--surface);color:var(--text2);cursor:pointer}
 .prx-modo button.on{background:var(--accent-bg);color:var(--accent);font-weight:600}
+.cp-badge{display:inline-block;min-width:16px;height:16px;line-height:16px;margin-left:5px;padding:0 4px;border-radius:8px;background:var(--accent);color:#fff;font-size:10px;font-weight:600;text-align:center;box-sizing:border-box;vertical-align:1px}
+.cp-kpis{display:flex;flex-wrap:wrap;gap:6px 30px;margin:8px 0 6px}
+.cp-k{min-width:0}
+.cp-k small{display:block;font-size:10.5px;color:var(--text3)}
+.cp-k b{display:block;font-size:14px;font-weight:500;color:var(--text)}
+.cp-k em{display:block;font-size:10px;color:var(--text3)}
+.cp-k-ok b,.cp-k-ok small{color:var(--accent)}
+.cp-cv{cursor:pointer}
+.cp-ok .cp-cv{outline:2.5px solid var(--accent);outline-offset:0}
+.cp-selo{position:absolute;left:0;right:0;bottom:0;background:var(--accent);color:#fff;font-size:11px;font-weight:600;text-align:center;padding:4px}
+.cp-preco{font-size:13px;font-weight:600;margin-top:3px}
+.cp-ok .cp-preco{color:var(--accent)}
+.cp-anos{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.cp-anos button{font-family:inherit;font-size:12px;padding:5px 16px;border-radius:16px;border:1px solid var(--border2);background:var(--surface);color:var(--text2);cursor:pointer}
+.cp-anos button.on{background:var(--text);border-color:var(--text);color:#fff;font-weight:600}
+.cp-faixa{font-size:13px;background:var(--amber-bg);border:1px solid var(--amber);border-radius:var(--r-sm);padding:10px 14px;margin:8px 0}
+.cp-faixa button{font:inherit;border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0}
+.cp-alerta{font-size:11.5px;color:#a93226;margin-top:4px}
+#cp-add:disabled{opacity:.4;cursor:default}
+.cp-topo{display:flex;gap:14px;align-items:flex-start}
+.cp-topo h3{margin-bottom:6px}
+.cp-mini{width:96px;flex-shrink:0;border-radius:var(--r-xs);overflow:hidden;box-shadow:var(--shadow)}
+.cp-mini .prx-ph{font-size:11px;padding:6px}
+.cp-grande{font-family:'Lora',serif;font-size:21px;font-weight:600}
+.cp-tag{display:inline-block;margin-top:5px;font-size:11px;font-weight:600;background:var(--accent-bg);color:var(--accent);padding:2px 9px;border-radius:10px}
+.cp-amz{display:inline-block;margin-top:9px;font-size:12.5px;font-weight:500;color:var(--accent)}
+.cp-hist{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}
+.cp-graf{display:block;width:100%;height:auto}
+.cp-leg{display:flex;justify-content:space-between;gap:6px;font-size:10px;color:var(--text3)}
+.cp-semhist{font-size:11.5px;color:var(--text3);line-height:1.5}
+.cp-per{display:flex;gap:5px;margin-bottom:8px}
+.cp-per button{font-family:inherit;font-size:11px;padding:3px 12px;border-radius:12px;border:1px solid var(--border2);background:var(--surface);color:var(--text2);cursor:pointer}
+.cp-per button.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);font-weight:600}
+.cp-desde{font-size:10px;color:var(--text3);margin-top:2px}
+.cp-keepa{margin-top:8px;font-family:inherit;font-size:11.5px;border:0;background:none;padding:0;color:var(--text2);text-decoration:underline;cursor:pointer}
+.cp-keepa-img{display:block;width:100%;height:auto;margin-top:8px}
+.cp-btns{flex-wrap:wrap}.cp-btns .btn{flex:1 1 40%}
+.cp-del{color:#c0392b}.cp-del-on{background:#c0392b;color:#fff;border-color:#c0392b}.cp-del-on:hover{background:#a93226}
+.cp-erro{font-size:12px;color:#a93226;line-height:1.45;margin-top:6px}
+.cp-sub{font-size:13px;color:var(--text2);margin:-8px 0 14px}
+.cp-chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text);cursor:pointer}
 .pj-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:2px 0 10px}
 .pj-h{font-family:'Lora',serif;font-size:17px;color:var(--text)}
 .pj-s{font-size:11.5px;color:var(--text3);margin-top:1px}
@@ -604,6 +645,7 @@ blockquote[data-pag]::after{content:"p. " attr(data-pag);display:block;text-alig
 <div class="tabs">
   <div class="tab active" onclick="goTo('estante')">Estante</div>
   <div class="tab" onclick="goTo('proximas')">Próximas</div>
+  <div class="tab" onclick="goTo('compras')">Compras<span id="cp-badge" class="cp-badge" style="display:none"></span></div>
   <div class="tab" onclick="goTo('andamento')">Em andamento</div>
   <div class="tab" onclick="goTo('estatisticas')">Estatísticas</div>
   <div class="tab" onclick="abrirBusca()" title="Buscar em anotações, resenhas e resumos" style="margin-left:auto;color:var(--text2)">🔍<span class="tab-busca-txt"> Buscar</span></div>
@@ -689,6 +731,21 @@ blockquote[data-pag]::after{content:"p. " attr(data-pag);display:block;text-alig
   </div>
   <div id="prx-v-cal" style="display:none"></div>
 </div>
+
+<!-- COMPRAS -->
+<div class="page" id="page-compras">
+  <div class="prx-head"><div class="prx-titulo">Compras</div>
+    <button class="btn btn-sm" id="cp-add" onclick="cpEditar()">+ Adicionar livro</button></div>
+  <div class="prx-modo"><button id="cp-m-lista" class="on" onclick="cpModo('lista')">Lista</button><button id="cp-m-comp" onclick="cpModo('comp')">Comprados</button></div>
+  <div id="cp-aviso"></div>
+  <div id="cp-v-lista">
+    <div class="cp-kpis" id="cp-kpis"></div>
+    <div class="prx-resumo" id="cp-atualiz"></div>
+    <div class="books-grid" id="cp-lista"></div>
+  </div>
+  <div id="cp-v-comp" style="display:none"></div>
+</div>
+<div class="overlay" id="modal-cp" onclick="if(event.target===this)cpFechar()"><div class="modal" id="cp-caixa"></div></div>
 
 <!-- RETROSPECTIVA -->
 <div id="retro" class="retro-ov" onclick="if(event.target===this)retroFechar()">
@@ -955,7 +1012,7 @@ window._capas=window._capas||{};
 function cov(b){return (window._capas&&window._capas[b.id])||b.cover||COVERS[b.id]||""}
 /* capa por foto: a imagem é reduzida no aparelho (≈ 400×600, JPEG) e guardada na nuvem
    num registro próprio por livro, fora da estante, para não pesar no limite de 1 MB */
-var _capaEstado={m:{nova:null,remover:false},e:{nova:null,remover:false}};
+var _capaEstado={m:{nova:null,remover:false},e:{nova:null,remover:false},w:{nova:null,remover:false}};
 function capaPreview(p,src){
   const box=document.getElementById(p+"-capa-prev"),rem=document.getElementById(p+"-capa-rem");
   if(src){box.innerHTML="";const im=document.createElement("img");im.alt="";im.onerror=()=>{box.innerHTML="<span>link sem imagem</span>"};im.src=src;box.appendChild(im);}
@@ -1831,7 +1888,7 @@ function renderStats(){
 
 /* ── BACKUP ── */
 function exportData(){
-  const payload=JSON.stringify({books,nextId},null,2);
+  const payload=JSON.stringify(window._comprasEstado==="ok"?{books,nextId,compras:window._compras}:{books,nextId},null,2);
   const blob=new Blob([payload],{type:"application/json"});
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
@@ -1850,6 +1907,7 @@ function importData(e){
       if(!confirm("Isso substituirá todos os dados atuais pelo backup. Confirmar?"))return;
       books=p.books;nextId=p.nextId||Math.max(...p.books.map(b=>b.id))+1;
       saveData();updateTopStats();populateFilters();renderShelf();renderStats();
+      if(p.compras&&Array.isArray(p.compras.itens)&&window._comprasEstado==="ok"){window._compras=p.compras;cpSalvar();}
       alert("Dados restaurados com sucesso!");
     }catch(err){alert("Arquivo inválido. Use um backup exportado por este app.");}
   };
@@ -2773,11 +2831,12 @@ function goTo(name){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
   document.getElementById("page-"+name).classList.add("active");
-  const idx=["estante","proximas","andamento","estatisticas"].indexOf(name);
+  const idx=["estante","proximas","compras","andamento","estatisticas"].indexOf(name);
   document.querySelectorAll(".tab")[idx].classList.add("active");
   if(name==="andamento"){renderAndamento();renderHistory()}
   if(name==="estatisticas")renderStats();
   if(name==="proximas"){prxModo("lista");renderProximas();}
+  if(name==="compras"){_cpModo="lista";renderCompras();cpCarregarPrecos();}
   window.scrollTo(0,0);
 }
 
@@ -3098,6 +3157,337 @@ function pgFecharMapa(){
 
 /* ── INIT ── */
 updateTopStats();populateFilters();renderShelf();
+
+/* ══════════════════════════════════════════════════════════════
+   COMPRAS — livros que quero comprar, preço diário e comprados por ano
+   A lista fica em usuarios/{uid}/extras/compras (só o dono lê).
+   Os preços vêm do arquivo precos.json, gravado pelo robô no GitHub.
+   ══════════════════════════════════════════════════════════════ */
+const PRECOS_URL="https://raw.githubusercontent.com/UBRMilton/Estante-Virtual/dados/precos.json";
+const PRECOS_VELHO_DIAS=3;
+window._compras={itens:[],nextId:1};
+window._comprasEstado="carregando";
+var _cpPrecos={atualizado:null,livros:{}},_cpPrecosEm=0,_cpModo="lista",_cpAno=null;
+try{const g=JSON.parse(localStorage.getItem("estante_precos")||"null");if(g&&g.livros)_cpPrecos=g;}catch(e){}
+
+async function cpCarregarPrecos(){
+  if(Date.now()-_cpPrecosEm<600000) return;
+  _cpPrecosEm=Date.now();
+  try{
+    const r=await fetch(PRECOS_URL,{cache:"no-cache"});
+    if(!r.ok) return;
+    const d=await r.json();
+    if(d&&d.livros){
+      _cpPrecos=d;
+      try{localStorage.setItem("estante_precos",JSON.stringify(d));}catch(e){}
+      renderCompras();
+    }
+  }catch(e){_cpPrecosEm=0;}
+}
+
+function cpReais(v){return "R$ "+(+v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function cpLerReais(t){
+  let s=String(t||"").replace(/R\$|\s/g,"");
+  if(s.includes(",")) s=s.replace(/\./g,"").replace(",",".");
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,"");
+  if(!/^\d+(\.\d+)?$/.test(s)) return null;
+  const v=Math.round(parseFloat(s)*100)/100;
+  return v>0?v:null;
+}
+/* aceita o link da Amazon Brasil (com /dp/ ou /gp/product/) ou só o código de 10 caracteres */
+function cpAsin(t){
+  const s=String(t||"").trim();
+  if(/^[A-Z0-9]{10}$/i.test(s)&&/\d/.test(s)) return s.toUpperCase();
+  if(!/(^|\/\/|\.)amazon\.com\.br\//i.test(s)) return null;
+  const m=s.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})(?=[/?#]|$)/i);
+  return m?m[1].toUpperCase():null;
+}
+function cpLink(it){return "https://www.amazon.com.br/dp/"+encodeURIComponent(it.asin)}
+function cpHojeISO(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function cpDataBR(iso,curta){const p=String(iso||"").slice(0,10).split("-");return p.length===3?p[2]+"/"+p[1]+(curta?"":"/"+p[0]):""}
+function cpIdade(iso){return iso?difDias(new Date(),new Date(String(iso).slice(0,10)+"T12:00:00")):null}
+
+function cpInfo(it){
+  const p=(_cpPrecos.livros||{})[it.asin]||null;
+  const preco=p&&typeof p.preco==="number"?p.preco:null;
+  const idade=p?cpIdade(p.data):null;
+  const conferir=!!p&&p.situacao==="conferir";
+  const velho=preco!=null&&idade!=null&&idade>PRECOS_VELHO_DIAS;
+  return {p,preco,conferir,velho,noAlvo:preco!=null&&!conferir&&!velho&&preco<=it.alvo+0.001};
+}
+function cpCapa(it){
+  const p=(_cpPrecos.livros||{})[it.asin];
+  const u=(window._capas&&window._capas["c"+it.id])||it.capaUrl||(p&&p.capa)||"";
+  return /^(https:\/\/|data:image\/)/i.test(u)?u:"";
+}
+function cpCapaHtml(it){
+  const c=cpCapa(it);
+  return c?`<img class="book-thumb" src="${escHtml(c)}" alt="${escHtml(it.titulo)}" loading="lazy" referrerpolicy="no-referrer">`
+          :`<div class="prx-ph">${escHtml(it.titulo)}</div>`;
+}
+function cpAbertos(){return window._compras.itens.filter(i=>!i.comprado)}
+function cpComprados(){return window._compras.itens.filter(i=>i.comprado)}
+function cpBadge(){
+  const el=document.getElementById("cp-badge");if(!el)return;
+  const n=window._comprasEstado==="ok"?cpAbertos().filter(i=>cpInfo(i).noAlvo).length:0;
+  el.textContent=n||"";el.style.display=n?"inline-block":"none";
+  el.title=n?n+(n===1?" livro no preço alvo":" livros no preço alvo"):"";
+}
+
+function renderCompras(){
+  cpBadge();
+  const aviso=document.getElementById("cp-aviso");if(!aviso)return;
+  const ok=window._comprasEstado==="ok";
+  aviso.innerHTML=window._comprasEstado==="erro"?`<div class="cp-faixa">Não consegui carregar suas compras. Verifique a internet e <button type="button" onclick="window.carregarCompras&&carregarCompras()">tente de novo</button>.</div>`
+    :window._comprasEstado==="carregando"?`<div class="prx-vazio">Carregando…</div>`:"";
+  document.getElementById("cp-add").disabled=!ok;
+  document.getElementById("cp-m-lista").classList.toggle("on",_cpModo==="lista");
+  document.getElementById("cp-m-comp").classList.toggle("on",_cpModo==="comp");
+  document.getElementById("cp-v-lista").style.display=ok&&_cpModo==="lista"?"":"none";
+  document.getElementById("cp-v-comp").style.display=ok&&_cpModo==="comp"?"":"none";
+  if(!ok) return;
+  if(_cpModo==="comp") renderComprados(); else renderListaCompras();
+}
+
+function renderListaCompras(){
+  const L=cpAbertos().map(it=>({it,i:cpInfo(it)}));
+  const grupo=x=>x.i.noAlvo?0:x.i.preco!=null?1:2;
+  L.sort((a,b)=>grupo(a)-grupo(b)||(a.i.preco!=null&&b.i.preco!=null?a.i.preco/a.it.alvo-b.i.preco/b.it.alvo:a.it.id-b.it.id));
+  const comPreco=L.filter(x=>x.i.preco!=null),sem=L.length-comPreco.length;
+  const hoje=comPreco.reduce((s,x)=>s+x.i.preco,0),alvo=L.reduce((s,x)=>s+x.it.alvo,0),no=L.filter(x=>x.i.noAlvo).length;
+  document.getElementById("cp-kpis").innerHTML=L.length?`
+    <div class="cp-k"><small>${L.length} ${L.length===1?"livro":"livros"}, preço de hoje</small><b>${comPreco.length?cpReais(hoje):"—"}</b>${sem&&comPreco.length?`<em>sem contar ${sem} ainda sem preço</em>`:""}</div>
+    <div class="cp-k"><small>Se todos no alvo</small><b>${cpReais(alvo)}</b></div>
+    <div class="cp-k${no?" cp-k-ok":""}"><small>No preço agora</small><b>${no} ${no===1?"livro":"livros"}</b></div>`:"";
+  const at=_cpPrecos.atualizado,dias=cpIdade(at);
+  document.getElementById("cp-atualiz").innerHTML=!L.length?"":!at?"O robô ainda não fez a primeira leitura de preços."
+    :dias>PRECOS_VELHO_DIAS?`<span class="cp-alerta">Atenção: os preços não são atualizados desde ${cpDataBR(at)}.</span>`
+    :`Preços à vista na Amazon, lidos em ${cpDataBR(at)}.`;
+  document.getElementById("cp-lista").innerHTML=L.length?L.map(({it,i})=>`
+    <div class="book-card cp-card${i.noAlvo?" cp-ok":""}" data-id="${it.id}">
+      <div class="book-thumb-wrap cp-cv" role="button" tabindex="0" onclick="cpAbrir(${it.id})" onkeydown="if(event.key==='Enter')cpAbrir(${it.id})">
+        ${cpCapaHtml(it)}${i.noAlvo?`<div class="cp-selo">no preço</div>`:""}
+      </div>
+      <div class="book-info" style="text-align:center">
+        <div class="book-title">${escHtml(it.titulo)}</div>
+        <div class="cp-preco">${i.preco!=null?cpReais(i.preco):"aguardando leitura"}</div>
+        <div class="prx-m">alvo ${cpReais(it.alvo)}${i.conferir?" · conferir preço":i.velho?" · preço de "+cpDataBR(i.p.data,true):""}</div>
+      </div>
+    </div>`).join(""):`<div class="prx-vazio">Nenhum livro para comprar. Toque em “+ Adicionar livro” e cole o link da Amazon.</div>`;
+}
+
+function renderComprados(){
+  const C=cpComprados(),atual=new Date().getFullYear();
+  const anos=[...new Set([atual,atual-1,...C.map(i=>+String(i.comprado.data).slice(0,4))])].filter(Boolean).sort((a,b)=>a-b);
+  if(!anos.includes(_cpAno)) _cpAno=atual;
+  const L=C.filter(i=>+String(i.comprado.data).slice(0,4)===_cpAno).sort((a,b)=>String(b.comprado.data).localeCompare(String(a.comprado.data)));
+  const total=L.reduce((s,i)=>s+(i.comprado.valor||0),0);
+  document.getElementById("cp-v-comp").innerHTML=`
+    <div class="cp-anos">${anos.map(a=>`<button type="button" class="${a===_cpAno?"on":""}" onclick="cpAnoVer(${a})">${a}</button>`).join("")}</div>
+    <div class="prx-resumo">${L.length?`${L.length} ${L.length===1?"livro comprado":"livros comprados"} em ${_cpAno} · ${cpReais(total)}`:`Nenhuma compra registrada em ${_cpAno}.`}</div>
+    <div class="books-grid">${L.map(it=>`
+    <div class="book-card cp-card" data-id="${it.id}">
+      <div class="book-thumb-wrap cp-cv" role="button" tabindex="0" onclick="cpAbrir(${it.id})" onkeydown="if(event.key==='Enter')cpAbrir(${it.id})">${cpCapaHtml(it)}</div>
+      <div class="book-info" style="text-align:center">
+        <div class="book-title">${escHtml(it.titulo)}</div>
+        <div class="cp-preco">${it.comprado.valor!=null?cpReais(it.comprado.valor):"—"}</div>
+        <div class="prx-m">${cpDataBR(it.comprado.data)}</div>
+      </div>
+    </div>`).join("")}</div>`;
+}
+
+function cpModo(m){_cpModo=m;if(m==="comp")_cpAno=new Date().getFullYear();renderCompras()}
+function cpAnoVer(a){_cpAno=a;renderCompras()}
+
+/* ── caixinha ── */
+function cpItem(id){return window._compras.itens.find(i=>i.id===id)}
+function cpMostrar(html){document.getElementById("cp-caixa").innerHTML=html;document.getElementById("modal-cp").classList.add("open")}
+function cpFechar(){document.getElementById("modal-cp").classList.remove("open")}
+function cpSalvar(){
+  if(window.salvarCompras) window.salvarCompras();
+  renderCompras();
+}
+
+var _cpDias=365,_cpKeepaAberto=false;
+const CP_PERIODOS=[[30,"30 dias"],[60,"60 dias"],[365,"1 ano"]];
+function cpGrafico(hist,alvo,dias){
+  const T=(hist||[]).filter(h=>typeof h[1]==="number");
+  if(T.length<2) return `<div class="cp-semhist">${T.length?"Primeira leitura: "+cpReais(T[0][1])+" em "+cpDataBR(T[0][0])+". O gráfico aparece a partir da segunda.":"O histórico começa depois da primeira leitura do robô."}</div>`;
+  const d0=somaDias(new Date(),-dias),corte=d0.getFullYear()+"-"+String(d0.getMonth()+1).padStart(2,"0")+"-"+String(d0.getDate()).padStart(2,"0");
+  const H=T.filter(h=>h[0]>=corte),antes=T.filter(h=>h[0]<corte).pop();
+  if(!H.length) return `<div class="cp-semhist">Sem leituras nos últimos ${dias} dias.</div>`;
+  /* o preço que já valia no começo do período abre a linha */
+  if(antes&&H[0][0]>corte) H.unshift([corte,antes[1]]);
+  if(H.length<2) return `<div class="cp-semhist">Só há uma leitura neste período: ${cpReais(H[0][1])} em ${cpDataBR(H[0][0])}.</div>`;
+  const curta=H[0][0].slice(0,4)===H[H.length-1][0].slice(0,4);
+  const t=H.map(h=>Date.parse(h[0])),v=H.map(h=>h[1]);
+  const min=Math.min(...v),max=Math.max(...v),lo=Math.min(min,alvo),hi=Math.max(max,alvo),folga=(hi-lo)*.1||1;
+  const W=300,A=110,x=i=>6+(W-12)*(t[i]-t[0])/((t[t.length-1]-t[0])||1),y=n=>6+(A-12)*(1-(n-lo+folga)/(hi-lo+2*folga));
+  let d="M"+x(0).toFixed(1)+" "+y(v[0]).toFixed(1);
+  for(let i=1;i<H.length;i++) d+=" H"+x(i).toFixed(1)+" V"+y(v[i]).toFixed(1);
+  return `<svg class="cp-graf" viewBox="0 0 ${W} ${A}" role="img" aria-label="Histórico de preços">
+      <line x1="6" x2="${W-6}" y1="${y(alvo).toFixed(1)}" y2="${y(alvo).toFixed(1)}" stroke="var(--accent)" stroke-dasharray="4 4" stroke-width="1"/>
+      <path d="${d}" fill="none" stroke="var(--text)" stroke-width="1.6"/>
+      <circle cx="${x(H.length-1).toFixed(1)}" cy="${y(v[v.length-1]).toFixed(1)}" r="3" fill="var(--text)"/>
+    </svg>
+    <div class="cp-leg"><span>${cpDataBR(H[0][0],curta)}</span><span>menor ${cpReais(min)} · maior ${cpReais(max)}</span><span>${cpDataBR(H[H.length-1][0],curta)}</span></div>${antes?"":`<div class="cp-desde">Histórico desde ${cpDataBR(T[0][0])}.</div>`}`;
+}
+
+function cpAbrir(id){
+  const it=cpItem(id);if(!it)return;
+  const i=cpInfo(it),c=it.comprado;
+  _cpKeepaAberto=false;
+  cpMostrar(`
+    <div class="cp-topo">
+      <div class="cp-mini">${cpCapaHtml(it)}</div>
+      <div>
+        <h3>${escHtml(it.titulo)}</h3>
+        ${c?`<div class="cp-grande">${c.valor!=null?cpReais(c.valor):"—"}</div><div class="prx-m">comprado em ${cpDataBR(c.data)}</div>`
+           :`<div class="cp-grande">${i.preco!=null?cpReais(i.preco):"aguardando leitura"}</div>
+             <div class="prx-m">alvo ${cpReais(it.alvo)}${i.p&&i.p.data?" · lido em "+cpDataBR(i.p.data):""}</div>
+             ${i.noAlvo?`<div class="cp-tag">no preço alvo</div>`:""}
+             ${i.conferir?`<div class="cp-alerta">A página mostrava mais de um preço. Confira na Amazon.</div>`:""}`}
+        <a class="cp-amz" href="${cpLink(it)}" target="_blank" rel="noopener noreferrer">Abrir na Amazon ↗</a>
+      </div>
+    </div>
+    ${c?"":`<div class="cp-hist" id="cp-hist">${cpHistHtml(it)}</div>`}
+    <div class="modal-btns cp-btns">
+      ${c?`<button class="btn" onclick="cpComprar(${id})">Editar compra</button><button class="btn" onclick="cpDevolver(${id},this)">Voltar para a lista</button>`
+         :`<button class="btn btn-primary" onclick="cpComprar(${id})">Comprei</button><button class="btn" onclick="cpEditar(${id})">Editar</button>`}
+      <button class="btn cp-del" onclick="cpExcluir(${id},this)">Excluir</button>
+      <button class="btn" onclick="cpFechar()">Fechar</button>
+    </div>`);
+}
+function cpHistHtml(it){
+  const i=cpInfo(it),rot=CP_PERIODOS.find(p=>p[0]===_cpDias)[1];
+  return `<div class="cp-per">${CP_PERIODOS.map(([d,r])=>`<button type="button" class="${d===_cpDias?"on":""}" aria-pressed="${d===_cpDias}" onclick="cpPeriodo(${d},${it.id})">${r}</button>`).join("")}</div>
+    ${cpGrafico(i.p&&i.p.hist,it.alvo,_cpDias)}
+    <button type="button" class="cp-keepa" onclick="cpKeepa(this,'${escHtml(it.asin)}')">Ver ${rot} no Keepa</button>`;
+}
+function cpPeriodo(dias,id){
+  const it=cpItem(id);if(!it)return;
+  _cpDias=dias;
+  const area=document.getElementById("cp-hist");area.innerHTML=cpHistHtml(it);
+  if(_cpKeepaAberto) cpKeepa(area.querySelector(".cp-keepa"),it.asin);
+}
+function cpKeepa(botao,asin){
+  _cpKeepaAberto=true;
+  const im=new Image();im.className="cp-keepa-img";im.alt="Gráfico do Keepa";
+  im.onload=()=>botao.replaceWith(im);
+  im.onerror=()=>{botao.textContent="O Keepa não respondeu. Tente mais tarde.";};
+  botao.textContent="Carregando…";
+  im.src="https://graph.keepa.com/pricehistory.png?asin="+encodeURIComponent(asin)+"&domain=com.br&range="+_cpDias;
+}
+
+function cpEditar(id){
+  if(window._comprasEstado!=="ok") return;
+  const it=id?cpItem(id):null;
+  cpMostrar(`
+    <h3>${it?"Editar livro":"Adicionar livro"}</h3>
+    <div class="fr"><label>Título</label><input id="w-titulo" value="${it?escHtml(it.titulo):""}" placeholder="Ex: Moby Dick"></div>
+    <div class="fr"><label>Link do livro na Amazon</label><input id="w-link" value="${it?cpLink(it):""}" placeholder="https://www.amazon.com.br/…/dp/…"></div>
+    <div class="fr"><label>Preço alvo (R$)</label><input id="w-alvo" inputmode="decimal" value="${it?String(it.alvo.toFixed(2)).replace(".",","):""}" placeholder="Ex: 80,00"></div>
+    <div class="fr"><label>Capa (opcional)</label>
+      <div class="capa-pick">
+        <div class="capa-prev" id="w-capa-prev"><span>sem capa</span></div>
+        <div class="capa-acoes">
+          <label class="capa-btn">📷 Escolher foto<input type="file" accept="image/*" onchange="capaEscolhida('w',this)"></label>
+          <button type="button" class="capa-rem" id="w-capa-rem" onclick="capaRemover('w')">Remover capa</button>
+          <input id="w-cover" class="capa-link" placeholder="ou cole o link de uma imagem" oninput="capaLinkMudou('w')">
+          <div class="capa-msg" id="w-capa-msg"></div>
+        </div>
+      </div>
+      <div class="pl-hint">Sem capa escolhida, o robô tenta trazer a da Amazon.</div>
+    </div>
+    <div class="cp-erro" id="w-erro"></div>
+    <div class="modal-btns">
+      <button class="btn" onclick="${it?`cpAbrir(${id})`:"cpFechar()"}">Cancelar</button>
+      <button class="btn btn-primary" onclick="cpGravar(${id||0})">${it?"Salvar":"Adicionar"}</button>
+    </div>`);
+  capaReset("w",it?cpCapa(it):"",it&&it.capaUrl||"");
+}
+function cpGravar(id){
+  const erro=t=>{document.getElementById("w-erro").textContent=t};
+  const titulo=document.getElementById("w-titulo").value.trim();
+  const asin=cpAsin(document.getElementById("w-link").value);
+  const alvo=cpLerReais(document.getElementById("w-alvo").value);
+  if(!titulo) return erro("Digite o título.");
+  if(!asin) return erro("Não reconheci o link. Abra o livro na Amazon Brasil e copie o endereço completo (ele tem /dp/ no meio). Links curtos do tipo amzn.to não servem.");
+  if(!alvo) return erro("Digite o preço alvo, por exemplo 80,00.");
+  const lk=document.getElementById("w-cover").value.trim();
+  if(lk&&!/^https:\/\//i.test(lk)) return erro("O link da capa precisa começar com https://");
+  if(window._compras.itens.some(i=>i.id!==id&&!i.comprado&&i.asin===asin)) return erro("Esse livro já está na lista.");
+  let it=id?cpItem(id):null;
+  if(!it){it={id:window._compras.nextId++,criado:cpHojeISO(),comprado:null};window._compras.itens.push(it);}
+  Object.assign(it,{titulo,asin,alvo});
+  const e=_capaEstado.w,link=document.getElementById("w-cover").value.trim();
+  if(e.nova){it.capaUrl="";capaGuardarFoto("c"+it.id,e.nova);}
+  else if(link){it.capaUrl=link;capaApagarFoto("c"+it.id);}
+  else if(e.remover){it.capaUrl="";capaApagarFoto("c"+it.id);}
+  cpFechar();cpSalvar();
+}
+
+function cpComprar(id){
+  const it=cpItem(id);if(!it)return;
+  const c=it.comprado,i=cpInfo(it),v=c?c.valor:i.preco;
+  cpMostrar(`
+    <h3>${c?"Editar compra":"Comprei"}</h3>
+    <p class="cp-sub">${escHtml(it.titulo)}</p>
+    <div class="fr"><label>Valor pago (R$)</label><input id="w-valor" inputmode="decimal" value="${v!=null?String(v.toFixed(2)).replace(".",","):""}"></div>
+    <div class="fr"><label>Data da compra</label><input id="w-data" type="date" value="${c?escHtml(c.data):cpHojeISO()}"></div>
+    ${c?"":`<label class="cp-chk"><input type="checkbox" id="w-prox" checked> Colocar em “Próximas leituras”</label>`}
+    <div class="cp-erro" id="w-erro"></div>
+    <div class="modal-btns">
+      <button class="btn" onclick="cpAbrir(${id})">Cancelar</button>
+      <button class="btn btn-primary" onclick="cpGravarCompra(${id})">Salvar</button>
+    </div>`);
+}
+function cpGravarCompra(id){
+  const it=cpItem(id);if(!it)return;
+  const erro=t=>{document.getElementById("w-erro").textContent=t};
+  const valor=cpLerReais(document.getElementById("w-valor").value),data=document.getElementById("w-data").value;
+  if(!valor) return erro("Digite quanto pagou.");
+  if(!/^\d{4}-\d\d-\d\d$/.test(data)) return erro("Escolha a data.");
+  const prox=document.getElementById("w-prox"),nova=!it.comprado;
+  const extra=nova?{}:{bookId:it.comprado.bookId||null};
+  it.comprado={valor,data,...extra};
+  if(nova&&prox&&prox.checked) it.comprado.bookId=cpParaProximas(it);
+  cpFechar();cpSalvar();
+  if(nova&&window.mostrarAviso) mostrarAviso("“"+it.titulo+"” foi para Comprados"+(it.comprado.bookId?" e entrou em Próximas leituras.":"."),"ok");
+}
+/* cria o livro na estante com status "quero ler"; se o título já existir, não duplica */
+function cpParaProximas(it){
+  if(books.some(b=>normStr(b.title)===normStr(it.titulo))) return null;
+  const novoId=nextId++,foto=window._capas["c"+it.id],capa=cpCapa(it);
+  books.push({id:novoId,title:it.titulo,author:"",year:null,pages:null,genre:"",status:"quero ler",
+    nota:null,cover:foto?"":capa,sessions:[],resenha:"",notas:"",chapters:[]});
+  if(foto) capaGuardarFoto(novoId,foto);
+  updateTopStats();populateFilters();renderShelf();saveData();
+  return novoId;
+}
+/* pede um segundo toque antes de apagar */
+function cpConfirmar(botao,texto){
+  if(botao.dataset.ok) return true;
+  botao.dataset.ok="1";botao.textContent=texto;botao.classList.add("cp-del-on");
+  return false;
+}
+function cpDevolver(id,botao){
+  const it=cpItem(id);if(!it||!it.comprado)return;
+  const b=it.comprado.bookId&&books.find(x=>x.id===it.comprado.bookId);
+  const tirar=b&&b.status==="quero ler"&&!(b.sessions||[]).length&&normStr(b.title)===normStr(it.titulo);
+  if(!cpConfirmar(botao,tirar?"Confirmar (sai também de Próximas)":"Confirmar volta")) return;
+  if(tirar){
+    books.splice(books.indexOf(b),1);capaApagarFoto(b.id);
+    updateTopStats();populateFilters();renderShelf();saveData();
+  }
+  it.comprado=null;cpFechar();cpSalvar();
+}
+function cpExcluir(id,botao){
+  if(!cpConfirmar(botao,"Excluir mesmo?")) return;
+  window._compras.itens=window._compras.itens.filter(i=>i.id!==id);
+  capaApagarFoto("c"+id);
+  cpFechar();cpSalvar();
+}
 </script>
 <div class="overlay" id="modal-manual">
   <div class="modal">
@@ -3217,7 +3607,7 @@ updateTopStats();populateFilters();renderShelf();
   </div>
 </div>
 <style>
-@media(max-width:640px){.tabs{padding:0 6px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{padding:11px 8px;font-size:12.5px}.tab-busca-txt{display:none}
+@media(max-width:640px){.tabs{padding:0 6px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{padding:11px 5px;font-size:12px}.tabs{padding:0 3px}.cp-badge{min-width:14px;height:14px;line-height:14px;margin-left:1px;padding:0 2px;font-size:9px;vertical-align:5px}.tab-busca-txt{display:none}.cp-kpis{flex-wrap:nowrap;justify-content:space-between;gap:10px}.cp-k b{font-size:13px;white-space:nowrap}.cp-k small{font-size:10px}
 .topbar{padding:0 14px;gap:10px}.brand{font-size:17px}#user-name{display:none}.top-stats{gap:12px}.save-ind{display:none}.tst-n{font-size:13px}.tst-l{font-size:8.5px;letter-spacing:.03em}.page{padding:18px 14px}}
 @media(max-width:700px){#editor-scroll{padding:12px 6px 40px!important}#editor-body{padding:28px 22px!important;min-height:80vh!important}}
 </style>
@@ -3259,6 +3649,8 @@ catch(e){ console.warn("Cache local indisponível:",e); db = getFirestore(app); 
 
 let currentUser = null;
 let _saveTimer  = null;
+/* a lista de compras só é salva depois de lida com sucesso */
+let _comprasOk = false;
 /* só salva depois de ler a estante com sucesso — evita gravar uma estante vazia por cima da nuvem */
 let _cargaOk = false;
 window._authResolvido = false;
@@ -3276,9 +3668,42 @@ async function carregarCapas(){
   try{
     const snap = await getDocs(collection(db,"usuarios",currentUser.uid,"capas"));
     snap.forEach(d => { const v=d.data(); if(v && v.img) window._capas[d.id]=v.img; });
-    if(snap.size){ renderShelf(); if(window.renderAndamento) renderAndamento(); }
+    if(snap.size){ renderShelf(); if(window.renderAndamento) renderAndamento(); renderCompras(); }
   }catch(e){ console.warn("Não foi possível carregar as capas:", e); }
 }
+
+// ── Compras: usuarios/{uid}/extras/compras (privado) e publico/desejos (só título e código, para o robô) ──
+window.carregarCompras = async () => {
+  if(!currentUser) return;
+  _comprasOk = false;
+  window._compras = {itens:[],nextId:1}; window._comprasEstado = "carregando";
+  renderCompras();
+  try{
+    const snap = await getDoc(doc(db,"usuarios",currentUser.uid,"extras","compras"));
+    if(snap.exists()){
+      const d = snap.data();
+      window._compras = {itens:d.itens||[], nextId:d.nextId||1};
+    } else if(snap.metadata && snap.metadata.fromCache) throw new Error("sem confirmação da nuvem");
+    _comprasOk = true; window._comprasEstado = "ok";
+  }catch(e){
+    console.error("Erro ao carregar compras:",e);
+    window._comprasEstado = "erro";
+  }
+  renderCompras();
+};
+window.salvarCompras = () => {
+  if(!currentUser || !_comprasOk) return;
+  const c = window._compras;
+  const falhou = e => {
+    console.error("Erro ao salvar compras:",e);
+    if(window.mostrarAviso) window.mostrarAviso("⚠ Não consegui salvar a lista de compras na nuvem.","erro",true);
+  };
+  setDoc(doc(db,"usuarios",currentUser.uid,"extras","compras"), JSON.parse(JSON.stringify(c))).catch(falhou);
+  setDoc(doc(db,"publico","desejos"), {
+    itens: c.itens.filter(i=>!i.comprado).map(i=>({asin:i.asin, titulo:i.titulo})),
+    atualizado: Date.now()
+  }).catch(falhou);
+};
 
 // ── Override saveData ──
 window.saveData = function(){
@@ -3339,6 +3764,8 @@ function aposCarregar(){
   if(window.renderAndamento) renderAndamento();
   if(window.timerRestaurar) timerRestaurar();
   carregarCapas();
+  window.carregarCompras();
+  cpCarregarPrecos();
 }
 
 // ── Login: janela do Google; se o celular bloquear a janela (app instalado), usa redirecionamento ──
@@ -3365,6 +3792,9 @@ document.getElementById("btn-signout").addEventListener("click", ()=>{
 onAuthStateChanged(auth, async user => {
   currentUser = user;
   window._capas = {};
+  _comprasOk = false;
+  window._compras = {itens:[],nextId:1}; window._comprasEstado = "carregando";
+  cpFechar(); renderCompras();
   window._authResolvido = true;
   _cargaOk = false;
   const overlay  = document.getElementById("loading-overlay");
