@@ -225,6 +225,10 @@ body.prx-dragging,body.prx-dragging *{cursor:grabbing!important}
 .cp-k em{display:block;font-size:10px;color:var(--text3)}
 .cp-k-ok b,.cp-k-ok small{color:var(--accent)}
 .cp-cv{cursor:pointer}
+.cp-arrasta .cp-cv{cursor:grab}
+.cp-card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.cp-barra{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cp-ordem{font-size:12px;color:var(--text3);display:flex;align-items:center;gap:6px}
 .cp-ok .cp-cv{outline:2.5px solid var(--accent);outline-offset:0}
 .cp-selo{position:absolute;left:0;right:0;bottom:0;background:var(--accent);color:#fff;font-size:11px;font-weight:600;text-align:center;padding:4px}
 .cp-preco{font-size:13px;font-weight:600;margin-top:3px}
@@ -736,7 +740,10 @@ blockquote[data-pag]::after{content:"p. " attr(data-pag);display:block;text-alig
 <div class="page" id="page-compras">
   <div class="prx-head"><div class="prx-titulo">Compras</div>
     <button class="btn btn-sm" id="cp-add" onclick="cpEditar()">+ Adicionar livro</button></div>
-  <div class="prx-modo"><button id="cp-m-lista" class="on" onclick="cpModo('lista')">Lista</button><button id="cp-m-comp" onclick="cpModo('comp')">Comprados</button></div>
+  <div class="cp-barra">
+    <div class="prx-modo"><button id="cp-m-lista" class="on" onclick="cpModo('lista')">Lista</button><button id="cp-m-comp" onclick="cpModo('comp')">Comprados</button></div>
+    <label class="cp-ordem" id="cp-ordem-box">Ordenar <select class="fsel" id="cp-ordem" onchange="cpOrdenar(this.value)"><option value="minha">Minha ordem</option><option value="alvo">Perto do alvo</option></select></label>
+  </div>
   <div id="cp-aviso"></div>
   <div id="cp-v-lista">
     <div class="cp-kpis" id="cp-kpis"></div>
@@ -1537,41 +1544,64 @@ function renderCalendarioProj(){
 
 /* arrastar e soltar para ordenar a fila (mouse no computador; segurar e arrastar no celular) */
 var _drag=null,_dragFimEm=0;
-function filaDragInit(){
-  const g=document.getElementById("prx-lista");if(!g||g._dragOk)return;g._dragOk=true;
-  const ok=e=>{const c=e.target.closest(".prx-card");return c&&!e.target.closest("button")?c:null};
-  g.addEventListener("contextmenu",e=>{if(e.target.closest(".prx-card"))e.preventDefault()});
-  g.addEventListener("mousedown",e=>{if(e.button!==0)return;const c=ok(e);if(!c)return;e.preventDefault();_drag={card:c,x0:e.clientX,y0:e.clientY,ativo:false,touch:false}});
-  window.addEventListener("mousemove",e=>{if(!_drag||_drag.touch)return;if(!_drag.ativo){if(Math.hypot(e.clientX-_drag.x0,e.clientY-_drag.y0)<6)return;dragIniciar(e.clientX,e.clientY)}dragMover(e.clientX,e.clientY)});
-  window.addEventListener("mouseup",()=>{if(_drag&&!_drag.touch){if(_drag.ativo)dragFim();else _drag=null}});
+/* arrastar para ordenar: usado em Próximas e em Compras */
+const DRAG_GRADES={
+  "prx-lista":{card:".prx-card",soltar:filaSoltar,
+    mover:()=>document.querySelectorAll("#prx-lista .prx-card .prx-bd").forEach((b,k)=>b.textContent=(k+1)+"º")},
+  "cp-lista":{card:".cp-card",soltar:()=>cpSoltar()}
+};
+var _dragJanela=false;
+function arrastavel(id){
+  const g=document.getElementById(id);if(!g||g._dragOk)return;g._dragOk=true;
+  const sel=DRAG_GRADES[id].card;
+  const ok=e=>{if(g.dataset.fixo)return null;const c=e.target.closest(sel);return c&&!e.target.closest("button")?c:null};
+  g.addEventListener("contextmenu",e=>{if(!g.dataset.fixo&&e.target.closest(sel))e.preventDefault()});
+  g.addEventListener("mousedown",e=>{if(e.button!==0)return;const c=ok(e);if(!c)return;e.preventDefault();_drag={grade:id,card:c,x0:e.clientX,y0:e.clientY,ativo:false,touch:false}});
   g.addEventListener("touchstart",e=>{const c=ok(e);if(!c||e.touches.length>1)return;const t=e.touches[0];
-    _drag={card:c,x0:t.clientX,y0:t.clientY,x:t.clientX,y:t.clientY,ativo:false,touch:true};
+    _drag={grade:id,card:c,x0:t.clientX,y0:t.clientY,x:t.clientX,y:t.clientY,ativo:false,touch:true};
     _drag.tm=setTimeout(()=>{if(_drag&&!_drag.ativo){dragIniciar(_drag.x,_drag.y);if(navigator.vibrate)navigator.vibrate(12)}},280)},{passive:true});
   g.addEventListener("touchmove",e=>{if(!_drag||!_drag.touch)return;const t=e.touches[0];_drag.x=t.clientX;_drag.y=t.clientY;
     if(!_drag.ativo){if(Math.hypot(t.clientX-_drag.x0,t.clientY-_drag.y0)>8){clearTimeout(_drag.tm);_drag=null}return}
     e.preventDefault();dragMover(t.clientX,t.clientY)},{passive:false});
   const fimToque=e=>{if(!_drag||!_drag.touch)return;clearTimeout(_drag.tm);if(_drag.ativo){if(e.cancelable)e.preventDefault();dragFim()}else _drag=null};
   g.addEventListener("touchend",fimToque);g.addEventListener("touchcancel",fimToque);
+  if(_dragJanela)return;_dragJanela=true;
+  window.addEventListener("mousemove",e=>{if(!_drag||_drag.touch)return;if(!_drag.ativo){if(Math.hypot(e.clientX-_drag.x0,e.clientY-_drag.y0)<6)return;dragIniciar(e.clientX,e.clientY);if(!_drag)return}dragMover(e.clientX,e.clientY)});
+  window.addEventListener("mouseup",()=>{if(_drag&&!_drag.touch){if(_drag.ativo)dragFim();else _drag=null}});
 }
+function filaDragInit(){arrastavel("prx-lista")}
 function dragIniciar(x,y){
-  const d=_drag,c=d.card,r=c.getBoundingClientRect();
-  d.ativo=true;d.dx=x-r.left;d.dy=y-r.top;
+  const d=_drag,c=d.card;
+  if(!c.isConnected){_drag=null;return}
+  const r=c.getBoundingClientRect();
+  d.ativo=true;d.dx=x-r.left;d.dy=y-r.top;d.x=x;d.y=y;
   const gh=c.cloneNode(true);gh.classList.add("prx-ghost");gh.style.width=r.width+"px";gh.style.left=r.left+"px";gh.style.top=r.top+"px";
   document.body.appendChild(gh);d.gh=gh;c.classList.add("prx-arrastando");document.body.classList.add("prx-dragging");
+  /* a tela continua rolando enquanto o livro estiver perto da borda, mesmo parado */
+  d.rolar=setInterval(()=>{
+    const passo=d.y<90?-12:d.y>window.innerHeight-70?12:0;
+    if(passo){window.scrollBy(0,passo);dragEncaixar(d.x,d.y)}
+  },16);
 }
 function dragMover(x,y){
-  const d=_drag;d.gh.style.left=(x-d.dx)+"px";d.gh.style.top=(y-d.dy)+"px";
-  if(y<70)window.scrollBy(0,-14);else if(y>window.innerHeight-70)window.scrollBy(0,14);
-  const el=document.elementFromPoint(x,y),alvo=el&&el.closest("#prx-lista .prx-card");
+  const d=_drag;d.x=x;d.y=y;d.gh.style.left=(x-d.dx)+"px";d.gh.style.top=(y-d.dy)+"px";
+  dragEncaixar(x,y);
+}
+function dragEncaixar(x,y){
+  const d=_drag;if(!d||!d.ativo)return;
+  const cfg=DRAG_GRADES[d.grade],el=document.elementFromPoint(x,y),alvo=el&&el.closest("#"+d.grade+" "+cfg.card);
   if(!alvo||alvo===d.card)return;
   const r=alvo.getBoundingClientRect(),g=alvo.parentNode;
   g.insertBefore(d.card,x>r.left+r.width/2?alvo.nextSibling:alvo);
-  document.querySelectorAll("#prx-lista .prx-card .prx-bd").forEach((b,k)=>b.textContent=(k+1)+"º");
-  const gb=d.gh.querySelector(".prx-bd"),nb=d.card.querySelector(".prx-bd");if(gb&&nb)gb.textContent=nb.textContent;
+  if(cfg.mover){cfg.mover();const gb=d.gh.querySelector(".prx-bd"),nb=d.card.querySelector(".prx-bd");if(gb&&nb)gb.textContent=nb.textContent;}
 }
 function dragFim(){
   const d=_drag;_drag=null;if(!d||!d.ativo)return;
+  clearInterval(d.rolar);
   d.gh.remove();d.card.classList.remove("prx-arrastando");document.body.classList.remove("prx-dragging");_dragFimEm=Date.now();
+  DRAG_GRADES[d.grade].soltar();
+}
+function filaSoltar(){
   let mudou=false;
   document.querySelectorAll("#prx-lista .prx-card").forEach((c,k)=>{const b=books.find(x=>x.id===+c.dataset.id);if(b&&b.fila!==k){b.fila=k;mudou=true}});
   if(mudou)saveData();
@@ -3167,6 +3197,7 @@ const PRECOS_URL="https://raw.githubusercontent.com/UBRMilton/Estante-Virtual/da
 const PRECOS_VELHO_DIAS=3;
 window._compras={itens:[],nextId:1};
 window._comprasEstado="carregando";
+var _cpOrdem="minha";try{if(localStorage.getItem("estante_cp_ordem")==="alvo")_cpOrdem="alvo";}catch(e){}
 var _cpPrecos={atualizado:null,livros:{}},_cpPrecosEm=0,_cpModo="lista",_cpAno=null;
 try{const g=JSON.parse(localStorage.getItem("estante_precos")||"null");if(g&&g.livros)_cpPrecos=g;}catch(e){}
 
@@ -3222,7 +3253,7 @@ function cpCapa(it){
 }
 function cpCapaHtml(it){
   const c=cpCapa(it);
-  return c?`<img class="book-thumb" src="${escHtml(c)}" alt="${escHtml(it.titulo)}" loading="lazy" referrerpolicy="no-referrer">`
+  return c?`<img class="book-thumb" src="${escHtml(c)}" alt="${escHtml(it.titulo)}" loading="lazy" referrerpolicy="no-referrer" draggable="false">`
           :`<div class="prx-ph">${escHtml(it.titulo)}</div>`;
 }
 function cpAbertos(){return window._compras.itens.filter(i=>!i.comprado)}
@@ -3245,14 +3276,18 @@ function renderCompras(){
   document.getElementById("cp-m-comp").classList.toggle("on",_cpModo==="comp");
   document.getElementById("cp-v-lista").style.display=ok&&_cpModo==="lista"?"":"none";
   document.getElementById("cp-v-comp").style.display=ok&&_cpModo==="comp"?"":"none";
+  document.getElementById("cp-ordem-box").style.display=ok&&_cpModo==="lista"?"":"none";
   if(!ok) return;
+  if(_drag&&_drag.ativo&&_drag.grade==="cp-lista") return; /* não redesenha no meio de um arrasto */
   if(_cpModo==="comp") renderComprados(); else renderListaCompras();
 }
 
 function renderListaCompras(){
   const L=cpAbertos().map(it=>({it,i:cpInfo(it)}));
   const grupo=x=>x.i.noAlvo?0:x.i.preco!=null?1:2;
-  L.sort((a,b)=>grupo(a)-grupo(b)||(a.i.preco!=null&&b.i.preco!=null?a.i.preco/a.it.alvo-b.i.preco/b.it.alvo:a.it.id-b.it.id));
+  const minha=_cpOrdem==="minha";
+  if(minha) L.sort((a,b)=>((a.it.ordem??1e9)-(b.it.ordem??1e9))||(a.it.id-b.it.id));
+  else L.sort((a,b)=>grupo(a)-grupo(b)||(a.i.preco!=null&&b.i.preco!=null?a.i.preco/a.it.alvo-b.i.preco/b.it.alvo:a.it.id-b.it.id));
   const comPreco=L.filter(x=>x.i.preco!=null),sem=L.length-comPreco.length;
   const hoje=comPreco.reduce((s,x)=>s+x.i.preco,0),alvo=L.reduce((s,x)=>s+x.it.alvo,0),no=L.filter(x=>x.i.noAlvo).length;
   document.getElementById("cp-kpis").innerHTML=L.length?`
@@ -3260,12 +3295,17 @@ function renderListaCompras(){
     <div class="cp-k"><small>Se todos no alvo</small><b>${cpReais(alvo)}</b></div>
     <div class="cp-k${no?" cp-k-ok":""}"><small>No preço agora</small><b>${no} ${no===1?"livro":"livros"}</b></div>`:"";
   const at=_cpPrecos.atualizado,dias=cpIdade(at);
-  document.getElementById("cp-atualiz").innerHTML=!L.length?"":!at?"O robô ainda não fez a primeira leitura de preços."
+  const dica=minha&&L.length>1?(("ontouchstart" in window)?" Segure e arraste uma capa para mudar a ordem.":" Arraste as capas para mudar a ordem."):"";
+  document.getElementById("cp-atualiz").innerHTML=!L.length?"":(!at?"O robô ainda não fez a primeira leitura de preços."
     :dias>PRECOS_VELHO_DIAS?`<span class="cp-alerta">Atenção: os preços não são atualizados desde ${cpDataBR(at)}.</span>`
-    :`Preços à vista na Amazon, lidos em ${cpDataBR(at)}.`;
-  document.getElementById("cp-lista").innerHTML=L.length?L.map(({it,i})=>`
+    :`Preços à vista na Amazon, lidos em ${cpDataBR(at)}.`)+dica;
+  const grade=document.getElementById("cp-lista");
+  document.getElementById("cp-ordem").value=_cpOrdem;
+  if(minha) delete grade.dataset.fixo; else grade.dataset.fixo="1";
+  grade.classList.toggle("cp-arrasta",minha);
+  grade.innerHTML=L.length?L.map(({it,i})=>`
     <div class="book-card cp-card${i.noAlvo?" cp-ok":""}" data-id="${it.id}">
-      <div class="book-thumb-wrap cp-cv" role="button" tabindex="0" onclick="cpAbrir(${it.id})" onkeydown="if(event.key==='Enter')cpAbrir(${it.id})">
+      <div class="book-thumb-wrap cp-cv" role="button" tabindex="0" onclick="if(Date.now()-_dragFimEm>400)cpAbrir(${it.id})" onkeydown="if(event.key==='Enter')cpAbrir(${it.id})">
         ${cpCapaHtml(it)}${i.noAlvo?`<div class="cp-selo">no preço</div>`:""}
       </div>
       <div class="book-info" style="text-align:center">
@@ -3274,6 +3314,16 @@ function renderListaCompras(){
         <div class="prx-m">alvo ${cpReais(it.alvo)}${i.conferir?" · conferir preço":i.velho?" · preço de "+cpDataBR(i.p.data,true):""}</div>
       </div>
     </div>`).join(""):`<div class="prx-vazio">Nenhum livro para comprar. Toque em “+ Adicionar livro” e cole o link da Amazon.</div>`;
+  arrastavel("cp-lista");
+}
+function cpOrdenar(v){
+  _cpOrdem=v;try{localStorage.setItem("estante_cp_ordem",v)}catch(e){}
+  renderCompras();
+}
+function cpSoltar(){
+  let mudou=false;
+  document.querySelectorAll("#cp-lista .cp-card").forEach((c,k)=>{const it=cpItem(+c.dataset.id);if(it&&it.ordem!==k){it.ordem=k;mudou=true}});
+  if(mudou) cpSalvar(); else renderCompras();
 }
 
 function renderComprados(){
