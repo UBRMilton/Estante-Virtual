@@ -1,0 +1,37 @@
+name: Preços dos livros
+on:
+  schedule:
+    - cron: '17 9 * * *'   # 06:17 no horário de Brasília
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: precos
+jobs:
+  precos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trazer o histórico
+        run: |
+          code=0
+          git ls-remote --exit-code --heads origin dados >/dev/null || code=$?
+          if [ $code = 0 ]; then
+            git fetch --depth=1 origin dados
+            git show FETCH_HEAD:precos.json > precos.json
+          elif [ $code != 2 ]; then
+            exit $code
+          fi
+      - run: python3 precos/robo.py
+      - name: Publicar os preços
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir saida && cp precos.json saida/ && cd saida
+          git init -q -b dados
+          git config user.name "robo-de-precos"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add precos.json
+          git commit -qm "Preços de $(date -u +%F)"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" dados
