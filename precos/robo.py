@@ -1,8 +1,14 @@
-"""Robô de teste: lê o preço da caixa de compra de cada livro. Não grava nada."""
+"""Robô de preços: lê o preço do livro novo na caixa de compra e guarda o histórico em precos.json."""
 import json, os, re, sys, time, urllib.request, urllib.error
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 
 CAIXAS = {"corePriceDisplay_desktop_feature_div", "corePrice_feature_div", "corePrice_desktop"}
+# lista gravada pelo app (só título e código); a chave abaixo é a pública do site, não é senha
+LISTA_URL = ("https://firestore.googleapis.com/v1/projects/estante-virtual-62841/databases/(default)"
+             "/documents/publico/desejos?key=AIzaSyBWGEJ7vnEtwX6SKSwno4J7bocrAPxPhdY")
+ARQUIVO = "precos.json"
+BRASILIA = timezone(timedelta(hours=-3))
 VAZIAS = {"area","base","br","col","embed","hr","img","input","link","meta","source","track","wbr"}
 
 class Pagina(HTMLParser):
@@ -13,6 +19,7 @@ class Pagina(HTMLParser):
         self.asin = None
         self.achados = []   # (tipo, valor, ids dos blocos)
         self.aberto = None  # preço visível que está sendo lido
+        self.capa = ""
 
     def blocos(self):
         return [i for _, i, _ in self.pilha if i]
@@ -29,6 +36,10 @@ class Pagina(HTMLParser):
                         self.achados.append(("oculto", v, self.blocos()))
                 except ValueError:
                     pass
+        if tag == "img" and a.get("id") in ("landingImage", "imgBlkFront", "ebooksImgBlkFront"):
+            u = a.get("data-old-hires") or a.get("src", "")
+            if u.startswith("https://m.media-amazon.com/") and not self.capa:
+                self.capa = u
         if tag in VAZIAS:
             return
         classes = set(a.get("class", "").split())
@@ -70,7 +81,7 @@ def de_outra_oferta(blocos):
 def br(v):
     return f"R$ {v:.2f}".replace(".", ",")
 
-def ler(html, asin):
+def ler(html, asin, extra=None):
     """Devolve (preço, situação, achados). Só vale o preço da oferta de livro novo."""
     baixo = html.lower()
     if "validatecaptcha" in baixo or "api-services-support@amazon" in baixo:
@@ -79,6 +90,8 @@ def ler(html, asin):
     p.feed(html)
     if p.asin and p.asin != asin:
         return None, "página de outro produto", []
+    if extra is not None:
+        extra["capa"] = p.capa
     validos = [a for a in p.achados if not de_outra_oferta(a[2])]
     novos = [a for a in validos if a[0] == "visível" and any(b.startswith("newAccordionRow") for b in a[2])]
     principal = [a for a in validos if a[0] == "visível" and "corePriceDisplay_desktop_feature_div" in a[2]]
@@ -111,23 +124,72 @@ def baixar(asin):
     except Exception as e:
         return None, "falha de conexão"
 
+def campo(v):
+    return v.get("stringValue", "") if isinstance(v, dict) else ""
+
+def converter_lista(doc):
+    """Transforma a resposta do Firestore em [{titulo, asin}]."""
+    itens = doc["fields"]["itens"]["arrayValue"].get("values", [])
+    livros = []
+    for v in itens[:200]:
+        f = v.get("mapValue", {}).get("fields", {})
+        asin = campo(f.get("asin"))
+        if re.fullmatch(r"[A-Z0-9]{10}", asin):
+            livros.append({"asin": asin, "titulo": campo(f.get("titulo")) or asin})
+    return livros
+
+def lista():
+    try:
+        with urllib.request.urlopen(LISTA_URL, timeout=30) as r:
+            return converter_lista(json.load(r)), "lista do app"
+    except Exception as e:
+        print("Não li a lista do app:", e)
+        caminho = os.path.join(os.path.dirname(__file__), "livros.json")
+        return json.load(open(caminho, encoding="utf-8")), "lista reserva (livros.json)"
+
+def anotar(dados, asin, titulo, preco, situacao, capa, hoje):
+    """Guarda a leitura. Se não deu para ler, o último preço fica, com a data dele."""
+    item = dados["livros"].setdefault(asin, {"hist": []})
+    item["titulo"] = titulo
+    item["ultima_tentativa"] = {"data": hoje, "situacao": situacao}
+    if capa:
+        item["capa"] = capa
+    if not preco:
+        return
+    item.update(preco=preco, data=hoje, situacao=situacao)
+    if situacao == "ok":  # preço duvidoso não entra no histórico
+        item["hist"] = [h for h in item["hist"] if h[0] != hoje][-729:] + [[hoje, preco]]
+
 def main():
-    livros = json.load(open(os.path.join(os.path.dirname(__file__), "livros.json"), encoding="utf-8"))
-    linhas, ok, seguidos = [], 0, 0
+    livros, origem = lista()
+    try:
+        dados = json.load(open(ARQUIVO, encoding="utf-8"))
+    except FileNotFoundError:
+        dados = {"atualizado": None, "livros": {}}
+    hoje = datetime.now(BRASILIA).strftime("%Y-%m-%d")
+    linhas, ok, lidos, seguidos = [], 0, 0, 0
     for n, l in enumerate(livros):
         if n:
             time.sleep(5)
         html, erro = baixar(l["asin"])
-        preco, situacao, achados = (None, erro, []) if erro else ler(html, l["asin"])
+        extra = {}
+        preco, situacao, achados = (None, erro, []) if erro else ler(html, l["asin"], extra)
+        anotar(dados, l["asin"], l["titulo"], preco, situacao, extra.get("capa"), hoje)
         ok += situacao == "ok"
+        lidos += bool(preco)
         seguidos = seguidos + 1 if situacao == "bloqueado" else 0
         valor = br(preco) if preco else "-"
-        linhas.append(f"| {l['titulo']} | {valor} | {situacao} | {resumo(achados)} |")
-        print(l["titulo"], valor, situacao, flush=True)
+        titulo = l["titulo"].replace("|", "/").replace("\n", " ")
+        linhas.append(f"| {titulo} | {valor} | {situacao} | {resumo(achados)} |")
+        print(titulo, valor, situacao, flush=True)
         if seguidos == 3:
             linhas.append("| Parei: 3 recusas seguidas da Amazon | - | - | - |")
             break
-    texto = (f"## {ok} de {len(livros)} preços sem dúvida\n\n| Livro | Preço | Situação | O que havia na página |\n|---|---|---|---|\n"
+    if lidos:
+        dados["atualizado"] = hoje
+    with open(ARQUIVO, "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, separators=(",", ":"))
+    texto = (f"## {ok} de {len(livros)} preços sem dúvida ({origem})\n\n| Livro | Preço | Situação | O que havia na página |\n|---|---|---|---|\n"
              + "\n".join(linhas) + "\n")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(texto)
