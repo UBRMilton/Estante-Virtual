@@ -147,7 +147,12 @@ def lista():
         caminho = os.path.join(os.path.dirname(__file__), "livros.json")
         return json.load(open(caminho, encoding="utf-8")), "lista reserva (livros.json)"
 
-def anotar(dados, asin, titulo, preco, situacao, capa, hoje):
+def falta_ler(dados, livros, agora):
+    """Nas tentativas automáticas, só o que ainda não teve preço lido hoje a partir das 10h."""
+    corte = agora.replace(hour=10, minute=0, second=0, microsecond=0).isoformat(timespec="seconds")
+    return [l for l in livros if dados["livros"].get(l["asin"], {}).get("lido_em", "") < corte]
+
+def anotar(dados, asin, titulo, preco, situacao, capa, hoje, hora=None):
     """Guarda a leitura. Se não deu para ler, o último preço fica, com a data dele."""
     item = dados["livros"].setdefault(asin, {"hist": []})
     item["titulo"] = titulo
@@ -157,6 +162,8 @@ def anotar(dados, asin, titulo, preco, situacao, capa, hoje):
     if not preco:
         return
     item.update(preco=preco, data=hoje, situacao=situacao)
+    if hora:
+        item["lido_em"] = hora
     if situacao == "ok":  # preço duvidoso não entra no histórico
         item["hist"] = [h for h in item["hist"] if h[0] != hoje][-729:] + [[hoje, preco]]
 
@@ -166,7 +173,13 @@ def main():
         dados = json.load(open(ARQUIVO, encoding="utf-8"))
     except FileNotFoundError:
         dados = {"atualizado": None, "livros": {}}
-    hoje = datetime.now(BRASILIA).strftime("%Y-%m-%d")
+    agora = datetime.now(BRASILIA)
+    hoje = agora.strftime("%Y-%m-%d")
+    if os.environ.get("SO_PENDENTES"):
+        livros = falta_ler(dados, livros, agora)
+        if not livros:
+            print("Os preços de hoje já foram lidos. Nada a fazer.")
+            return
     linhas, ok, lidos, seguidos = [], 0, 0, 0
     for n, l in enumerate(livros):
         if n:
@@ -174,7 +187,8 @@ def main():
         html, erro = baixar(l["asin"])
         extra = {}
         preco, situacao, achados = (None, erro, []) if erro else ler(html, l["asin"], extra)
-        anotar(dados, l["asin"], l["titulo"], preco, situacao, extra.get("capa"), hoje)
+        hora = datetime.now(BRASILIA).isoformat(timespec="seconds")
+        anotar(dados, l["asin"], l["titulo"], preco, situacao, extra.get("capa"), hoje, hora)
         ok += situacao == "ok"
         lidos += bool(preco)
         seguidos = seguidos + 1 if situacao == "bloqueado" else 0
