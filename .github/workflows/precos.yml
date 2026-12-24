@@ -1,7 +1,10 @@
 name: Preços dos livros
 on:
   schedule:
-    - cron: '17 9 * * *'   # 06:17 no horário de Brasília
+    # horários em UTC; em Brasília são 3 horas a menos
+    - cron: '1 13 * * *'    # 10:01
+    - cron: '47 14 * * *'   # 11:47, só o que faltar
+    - cron: '17 17 * * *'   # 14:17, só o que faltar
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,6 +27,9 @@ jobs:
             exit $code
           fi
       - run: python3 precos/robo.py
+        env:
+          # no horário automático, não relê o que já foi lido hoje; no botão, lê tudo
+          SO_PENDENTES: ${{ github.event_name == 'schedule' && '1' || '' }}
       - name: Publicar os preços
         env:
           TOKEN: ${{ github.token }}
