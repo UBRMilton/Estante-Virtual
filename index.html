@@ -660,7 +660,7 @@ blockquote[data-pag]::after{content:"p. " attr(data-pag);display:block;text-alig
   <div class="shelf-top">
     <span class="filter-lbl">Ordenar</span>
     <select class="fsel" id="f-sort" onchange="renderShelf()">
-      <option value="added">Adição</option>
+      <option value="added">Últimos lidos</option>
       <option value="title">Título A–Z</option>
       <option value="nota-desc">Maior nota</option>
       <option value="nota-asc">Menor nota</option>
@@ -1302,6 +1302,14 @@ function populateFilters(){
 }
 
 /* ── ESTANTE ── */
+/* mais recentes primeiro: pela data de conclusão; os antigos, sem data, pela ordem inversa de cadastro */
+function ordemUltimosLidos(a,b){
+  const da=a.concluidoEm?String(histChave(a.concluidoEm)):"",db=b.concluidoEm?String(histChave(b.concluidoEm)):"";
+  return da!==db?(da<db?1:-1):b.id-a.id;
+}
+function marcarConclusao(b){
+  if(b.status==="concluído"&&!b.concluidoEm&&(!b.year||+b.year===anoDe(todayStr())))b.concluidoEm=todayStr();
+}
 function renderShelf(){
   const fSort=document.getElementById("f-sort").value;
   const fA=document.getElementById("f-author").value;
@@ -1311,7 +1319,8 @@ function renderShelf(){
   if(fA)done=done.filter(b=>b.author===fA);
   if(fY)done=done.filter(b=>String(b.year)===String(fY));
   if(fG)done=done.filter(b=>b.genre===fG);
-  if(fSort==="title")done.sort((a,b)=>a.title.localeCompare(b.title));
+  if(fSort==="added")done.sort(ordemUltimosLidos);
+  else if(fSort==="title")done.sort((a,b)=>a.title.localeCompare(b.title));
   else if(fSort==="nota-desc")done.sort((a,b)=>(b.nota||0)-(a.nota||0));
   else if(fSort==="nota-asc")done.sort((a,b)=>(a.nota||0)-(b.nota||0));
   else if(fSort==="horas-desc")done.sort((a,b)=>bookMins(b)-bookMins(a));
@@ -2023,7 +2032,9 @@ function saveEditBook(){
   b.pages=parseInt(document.getElementById("e-pages").value)||null;
   Object.assign(b,plLer("e",b.pages||0));
   b.genre=document.getElementById("e-genre").value||b.genre;
+  const statusAntes=b.status;
   b.status=document.getElementById("e-status").value;
+  if(statusAntes!=="concluído")marcarConclusao(b);
   const ce=_capaEstado.e;
   if(ce.nova){ capaGuardarFoto(b.id,ce.nova); b.cover=""; }
   else{
@@ -2235,6 +2246,7 @@ function addBook(){
     nota:null,cover:foto?"":document.getElementById("m-cover").value.trim(),
     sessions:[],resenha:"",notas:"",chapters:[]
   });
+  marcarConclusao(books[books.length-1]);
   if(foto) capaGuardarFoto(novoId,foto);
   closeAddModal();
   updateTopStats();populateFilters();renderShelf();renderAndamento();renderHistory();saveData();
